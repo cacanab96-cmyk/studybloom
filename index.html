@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyBloom — Ruang Belajar</title>
+<style>
+:root{--ink:#393746;--muted:#858293;--paper:#fffdf9;--line:#eee9e2;--lav:#eee9ff;--pink:#ffe8ef;--yellow:#fff3c9;--green:#e4f4e8;--blue:#e4f0ff;--purple:#7a6ab1;--shadow:0 12px 35px #51466b12}
+*{box-sizing:border-box}body{margin:0;background:#f8f6f2;color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button,.button{cursor:pointer;border:0;border-radius:13px;padding:10px 15px;background:var(--purple);color:white;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:6px}button:disabled{opacity:.6;cursor:not-allowed}button.secondary,.button.secondary{background:white;color:var(--ink);border:1px solid var(--line)}button.soft{background:var(--lav);color:#61528f}button.danger{background:#fff0f0;color:#a54e59}
+.app{max-width:1180px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:21px}.logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#e9dcff,#ffdce7);display:grid;place-items:center;font-size:22px}.tag{font-size:12px;color:var(--muted);background:white;padding:7px 12px;border-radius:30px;border:1px solid var(--line)}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px}.side,.panel,.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.side{padding:14px;height:max-content;position:sticky;top:15px}.nav{display:flex;flex-direction:column;gap:6px}.nav button{background:transparent;color:#6f6b7b;text-align:left;justify-content:flex-start;font-weight:650}.nav button.active{background:var(--lav);color:#5c4e8c}.side small{display:block;color:var(--muted);padding:18px 10px 5px}.main{min-width:0}.hero{padding:25px;border-radius:24px;background:linear-gradient(115deg,#eee9ff,#fff0f3 60%,#fff6d9);margin-bottom:18px;position:relative;overflow:hidden}.hero h1{font-size:clamp(23px,4vw,34px);margin:5px 0}.hero p{color:#6f6b7b;margin:0 0 16px;max-width:600px}.hero:after{content:"✿";position:absolute;right:35px;top:18px;font-size:85px;color:#9d8acb30;transform:rotate(15deg)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{padding:18px}.stat{font-size:27px;font-weight:850}.muted{color:var(--muted);font-size:13px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 12px}.sectionhead h2{margin:0;font-size:19px}.tile{border-radius:18px;padding:17px;border:1px solid var(--line);background:white}.tile:nth-child(2n){background:#fffafd}.tile h3{margin:6px 0}.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:var(--lav);font-size:11px;color:#62548d;font-weight:700}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.field{width:100%;padding:12px 13px;border:1px solid #e7e2eb;border-radius:13px;background:white;color:var(--ink);outline-color:#b7a8e6}.field:focus{border-color:#a99ad8}textarea.field{min-height:130px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid .full{grid-column:1/-1}.hide{display:none!important}.material{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:15px;background:white;margin:9px 0}.material strong{display:block}.note{background:#fffdf7;border:1px solid #eee7d8;border-radius:18px;padding:20px;line-height:1.85}.hl-y{background:linear-gradient(transparent 48%,#fff0a8 48%);padding:0 2px}.hl-p{background:linear-gradient(transparent 48%,#ffdce8 48%);padding:0 2px}.hl-g{background:linear-gradient(transparent 48%,#cfead5 48%);padding:0 2px}.hl-b{background:linear-gradient(transparent 48%,#d5e7ff 48%);padding:0 2px}.note h2{margin-top:0}.note p{margin:10px 0}.step{display:flex;gap:12px;align-items:flex-start;padding:13px;background:white;border:1px solid var(--line);border-radius:15px;margin:9px 0}.step b{background:var(--lav);border-radius:10px;padding:5px 9px}.progress{height:9px;background:#eeeaf3;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#b5a6e5,#f2b9cc);width:0;transition:width .5s}.empty{text-align:center;padding:35px 15px;color:var(--muted)}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#393746;color:white;padding:11px 18px;border-radius:12px;display:none;z-index:30;max-width:92vw;text-align:center;box-shadow:0 8px 24px #00000028}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static;padding:8px}.nav{flex-direction:row;overflow:auto}.nav button{white-space:nowrap;padding:9px}.side small{display:none}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.app{padding:12px}.grid,.formgrid{grid-template-columns:1fr}.hero{padding:20px}.hero:after{right:10px;font-size:60px}.top{align-items:flex-start}.tag{display:none}.material{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* HOME REFRESH */
+.home-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}
+.home-date{font-size:12px;color:#817b91;background:#fff;border:1px solid #eee8f2;padding:7px 12px;border-radius:30px}
+.home-hero{min-height:245px;padding:30px 32px;border:1px solid #eee4f1;background:radial-gradient(circle at 88% 25%,#ffffffb8 0 8%,transparent 8.5%),linear-gradient(118deg,#e9e2ff 0%,#fff0f4 58%,#fff5d9 100%);display:flex;align-items:center;position:relative}
+.home-hero-copy{max-width:570px;position:relative;z-index:1}
+.home-hero h1{font-size:clamp(27px,4vw,39px);line-height:1.17;letter-spacing:-1.1px;margin:13px 0 11px;color:#393448}
+.home-hero p{max-width:450px;line-height:1.7;color:#716b7e;margin:0 0 20px;font-size:14px}
+.home-hero-art{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:185px;height:185px;border-radius:48% 52% 57% 43%;background:linear-gradient(145deg,#ffffffb8,#f8ddec99);display:grid;place-items:center;font-size:76px;box-shadow:inset 0 0 0 1px #ffffffb8}
+.home-hero-art:before,.home-hero-art:after{content:"✦";position:absolute;color:#a28ec8;font-size:25px}
+.home-hero-art:before{top:10px;right:22px}.home-hero-art:after{bottom:18px;left:17px;font-size:19px}
+.home-stats{margin-top:15px;gap:12px}
+.home-stats .card{padding:15px 17px;display:flex;align-items:center;gap:13px;min-height:86px}
+.stat-icon{width:42px;height:42px;flex:0 0 42px;border-radius:15px;display:grid;place-items:center;font-size:20px}
+.home-stats .stat{font-size:24px;line-height:1.15}
+.home-stats .muted{font-size:12px}
+.home-section{margin-top:26px}
+.home-section-title{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:12px}
+.home-section-title h2{margin:0;font-size:19px;letter-spacing:-.3px}
+.home-section-title p{margin:3px 0 0;color:#8a8594;font-size:12px}
+.home-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.home-action{min-height:145px;padding:17px;border-radius:19px;border:1px solid #eee8ef;background:#fff;box-shadow:0 8px 22px #51466b08;text-align:left;color:var(--ink);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;align-items:flex-start}
+.home-action:hover{transform:translateY(-3px);box-shadow:0 13px 25px #51466b14}
+.home-action .action-icon{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;font-size:21px;margin-bottom:12px}
+.home-action strong{font-size:14px}.home-action small{font-size:11px;color:#898493;line-height:1.5;margin-top:4px;font-weight:450}
+.home-action .arrow{margin-top:auto;padding-top:10px;color:#8171ad;font-size:12px}
+.home-bottom{display:grid;grid-template-columns:1.15fr .85fr;gap:13px;margin-top:14px}
+.home-tip{padding:19px 20px;border-radius:20px;background:#f0f5ee;border:1px solid #e4eddf}
+.home-tip h3{margin:0 0 5px;font-size:15px}.home-tip p{margin:0;color:#737e70;font-size:12px;line-height:1.65}
+.home-tip .tip-label{font-size:10px;font-weight:800;letter-spacing:.8px;color:#748b70}
+.home-mini{padding:19px 20px;border-radius:20px;background:#fff8e9;border:1px solid #f1e9d6}
+.home-mini h3{margin:0 0 5px;font-size:15px}.home-mini p{margin:0;color:#8a806c;font-size:12px;line-height:1.6}
+.home-mini button{margin-top:12px;font-size:12px;padding:8px 12px}
+@media(max-width:850px){.home-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.home-hero-art{right:3%;opacity:.65}}
+@media(max-width:560px){.home-hero{padding:23px 20px;min-height:225px}.home-hero-art{width:110px;height:110px;font-size:48px;right:12px;top:28px;transform:none;opacity:.48}.home-hero-copy{max-width:100%}.home-hero h1{font-size:28px;max-width:280px}.home-hero p{max-width:290px;font-size:13px}.home-stats{grid-template-columns:1fr 1fr}.home-stats .card:last-child{grid-column:1/-1}.home-actions{gap:9px}.home-action{min-height:137px;padding:14px}.home-bottom{grid-template-columns:1fr}.home-section{margin-top:22px}}
+
+.checkline{display:flex;gap:9px;align-items:flex-start;margin:9px 0;color:var(--ink)}
+.recall-question{border:1px solid var(--line);border-radius:14px;padding:13px;margin:12px 0;background:#fffdfb}
+.recall-question textarea{min-height:95px;margin-top:8px}
+
+.progress-track{height:8px;background:#eeeaf3;border-radius:20px;overflow:hidden;margin:9px 0 14px}
+.progress-fill{height:100%;background:#8b79bd;border-radius:20px;transition:width .2s}
+.nav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:7px;margin:12px 0}
+.nav-question{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px;cursor:pointer;color:var(--ink)}
+.nav-question.answered{background:var(--green);border-color:#a9d5b4}
+.nav-question.doubt{outline:2px solid #e6b54c;outline-offset:1px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-bottom:12px}
+.question-card{padding:14px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}
+@media(max-width:520px){.nav-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.question-card{padding:12px 0}}
+
+/* AI STUDIO & STUDY SYSTEM EXTENSIONS */
+.sub-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.sub-tabs button{background:#fff;color:#6f6b7b;border:1px solid var(--line)}
+.sub-tabs button.active{background:var(--lav);color:#5c4e8c;border-color:#d5caf7}
+.status-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:650;border:1px solid var(--line);background:#fff}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#b8b3c7}
+.status-dot.ok{background:#3aa76d}.status-dot.err{background:#d65564}
+.spinner{width:15px;height:15px;border:2.5px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:spin .75s linear infinite}
+.spinner.dark{border-color:#7a6ab133;border-top-color:#7a6ab1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flashcard-stage{min-height:220px;border-radius:20px;padding:26px 22px;border:1.5px solid #e3daf7;background:linear-gradient(135deg,#fff,#f8f5ff);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 10px 26px #51466b0d}
+.flashcard-stage.flipped{background:linear-gradient(135deg,#fff,#f1faf3);border-color:#cbe8d3}
+.flashcard-stage h3{font-size:clamp(17px,2.6vw,21px);margin:10px 0;line-height:1.5}
+.formula-box{background:#f4f8ff;border:1px solid #dbe7fc;border-radius:12px;padding:10px 13px;margin:7px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.alert-box{padding:13px 15px;border-radius:14px;border:1px solid #f5c2c7;background:#fff5f6;color:#842029;font-size:13px;margin-top:10px}
+.alert-box.info{border-color:#d8cff7;background:#f6f3ff;color:#4f417c}
+.chat-box{max-height:360px;overflow-y:auto;padding:12px;border:1px solid var(--line);border-radius:16px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.chat-msg{padding:11px 14px;border-radius:14px;max-width:88%;line-height:1.6}
+.chat-msg.user{align-self:flex-end;background:var(--lav);color:#3c3163}
+.chat-msg.ai{align-self:flex-start;background:#f8f6f2;border:1px solid var(--line)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
+.cal-cell{min-height:66px;padding:7px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:12px}
+.cal-cell.today{border-color:var(--purple);background:#f7f4ff}
+.cal-cell.has-plan{background:#fff8ec}
+.cal-head{font-weight:700;text-align:center;font-size:12px;color:var(--muted);padding:4px 0}
+.bar-chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding:14px 8px 4px;border-bottom:1px solid var(--line);margin-top:10px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.bar-fill{width:100%;max-width:44px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#8b79bd,#e9b4c9);transition:height .4s}
+.modal-backdrop{position:fixed;inset:0;background:#26233366;display:grid;place-items:center;z-index:25;padding:16px}
+.modal-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;max-width:680px;width:100%;max-height:85vh;overflow-y:auto;padding:22px;box-shadow:0 20px 50px #00000033}
+</style></head>
+<body><div class="app">
+<header class="top"><div class="brand"><div class="logo">✿</div>StudyBloom</div><div class="row"><span id="apiStatusTop" class="status-badge" title="Status koneksi server AI"><span class="status-dot" id="apiDot"></span><span id="apiStatusText">Mengecek server AI...</span></span><div class="tag">Ruang belajar pribadi · Simpan di perangkat ini</div></div></header>
+<div class="layout">
+<aside class="side"><div class="nav">
+<button class="active" data-page="home">⌂ Beranda</button>
+<button data-page="library">▤ Perpustakaan</button>
+<button data-page="ai">✦ AI Studio</button>
+<button data-page="planner">◷ Jadwal & Fokus</button>
+<button data-page="notes">✎ Catatan pintar</button>
+<button data-page="sq3r">✿ Metode SQ3R</button>
+<button data-page="recall">↻ Active Recall</button>
+<button data-page="quiz">✦ Kuis & latihan</button>
+<button data-page="progress">▥ Evaluasi</button>
+</div><small>PROFIL BELAJAR</small><div class="tile"><b>Ruang belajarmu</b><p class="muted">Kumpulkan materi, pelajari dengan AI Studio, atur jadwal & evaluasi hasilmu.</p></div></aside>
+<main class="main">
+
+<!-- BERANDA -->
+<section id="home" class="page">
+<div class="home-topline"><span class="pill">✿ WELCOME TO YOUR STUDY SPACE</span><span class="home-date" id="homeTodayBadge">Ruang kecil untuk berkembang</span></div>
+<div class="hero home-hero">
+  <div class="home-hero-copy">
+    <span class="pill">STUDYBLOOM · AI LEARNING PLATFORM</span>
+    <h1>Belajar pelan-pelan,<br>paham lebih dalam.</h1>
+    <p>Simpan materi PDF/DOCX/gambar, buat soal & ringkasan dengan Gemini AI, atur jadwal Pomodoro, dan pantau konsistensi belajarmu.</p>
+    <div class="row">
+      <button onclick="show('library')">Mulai belajar <span aria-hidden="true">→</span></button>
+      <button class="soft" onclick="show('ai')">Buka AI Studio ✦</button>
+    </div>
+  </div>
+  <div class="home-hero-art" aria-hidden="true">📚</div>
+</div>
+
+<div id="dueReminderBanner" class="alert-box info hide" style="margin-bottom:14px"></div>
+
+<div class="grid home-stats">
+  <div class="card"><div class="stat-icon" style="background:#eee9ff">▤</div><div><div class="stat" id="statMaterials">0</div><div class="muted">Materi tersimpan</div></div></div>
+  <div class="card"><div class="stat-icon" style="background:#ffe8ef">✎</div><div><div class="stat" id="statNotes">0</div><div class="muted">Catatan & Ringkasan</div></div></div>
+  <div class="card"><div class="stat-icon" style="background:#e4f4e8">↻</div><div><div class="stat" id="statSessions">0</div><div class="muted">Sesi belajar & AI</div></div></div>
+</div>
+
+<div class="home-section">
+  <div class="home-section-title"><div><h2>Mau belajar apa hari ini?</h2><p>Pilih aktivitas yang ingin kamu mulai.</p></div></div>
+  <div class="home-actions">
+    <button class="home-action" onclick="show('library')"><span class="action-icon" style="background:#eee9ff">📂</span><strong>Perpustakaan</strong><small>Unggah PDF, DOCX, TXT & OCR gambar.</small><span class="arrow">Buka materi →</span></button>
+    <button class="home-action" onclick="show('ai')"><span class="action-icon" style="background:#ffe8ef">✦</span><strong>AI Studio</strong><small>Soal otomatis, ringkasan, flashcard & tutor.</small><span class="arrow">Gunakan AI →</span></button>
+    <button class="home-action" onclick="show('planner')"><span class="action-icon" style="background:#e4f4e8">⏱</span><strong>Jadwal & Fokus</strong><small>Target harian, kalender & timer Pomodoro.</small><span class="arrow">Atur jadwal →</span></button>
+    <button class="home-action" onclick="show('quiz')"><span class="action-icon" style="background:#fff3c9">📝</span><strong>Kuis & latihan</strong><small>Latihan soal & analisis evaluasi.</small><span class="arrow">Lihat latihan →</span></button>
+  </div>
+</div>
+
+<div class="home-bottom">
+  <div class="home-tip"><div class="tip-label">TARGET HARIAN & KONSISTENSI</div><h3 id="homeGoalTitle">Target harian: 0 / 2 sesi belajar</h3><p id="homeGoalDesc">Selesaikan sesi belajar, kuis, atau Pomodoro hari ini untuk menjaga konsistensi.</p></div>
+  <div class="home-mini"><h3>Kenali cara belajarmu</h3><p>Gunakan metode SQ3R agar membaca jadi lebih terarah.</p><button class="soft" onclick="show('sq3r')">Pelajari SQ3R →</button></div>
+</div>
+</section>
+
+<!-- PERPUSTAKAAN MATERI -->
+<section id="library" class="page hide">
+<div class="sectionhead"><h2>Perpustakaan materi</h2><span class="pill">PDF · DOCX · TXT · OCR GAMBAR</span></div>
+<div class="card"><h3 id="matFormHeading">Simpan materi baru</h3>
+<div class="formgrid">
+  <input id="matTitle" class="field" placeholder="Nama materi / bab">
+  <input id="matSubject" class="field" placeholder="Mata pelajaran">
+  <select id="matSource" class="field"><option>Materi dari guru</option><option>Materi dari internet</option><option>Catatan sendiri</option><option>Foto / Scan catatan</option></select>
+  <input id="matFile" type="file" class="field" accept=".pdf,.docx,.txt,.jpg,.jpeg,.png,.webp" onchange="extractUploadedFile(this,'matText','libExtractStatus')">
+  <div id="libExtractStatus" class="full muted">Unggah <b>PDF (.pdf)</b>, <b>Word (.docx)</b>, <b>TXT (.txt)</b>, atau <b>Gambar (.jpg/.png)</b> untuk ekstraksi teks / OCR otomatis melalui backend.</div>
+  <textarea id="matText" class="field full" placeholder="Tempel teks materi di sini atau unggah dokumen/gambar di atas..."></textarea>
+  <div class="full row">
+    <button id="btnSaveMaterial" onclick="addMaterial()">Simpan materi</button>
+    <button id="btnCancelEditMat" type="button" class="secondary hide" onclick="cancelEditMaterial()">Batal edit</button>
+    <span class="muted">Tersimpan di perangkat ini.</span>
+  </div>
+</div></div>
+
+<div class="sectionhead">
+  <h2>Materi tersimpan</h2>
+  <div class="row">
+    <select id="filterSubject" class="field" style="width:auto;min-width:160px" onchange="renderMaterials()"><option value="">Semua mata pelajaran</option></select>
+    <input id="searchMat" class="field" style="width:210px" placeholder="Cari judul / isi materi..." oninput="renderMaterials()">
+  </div>
+</div>
+<div id="materials"></div>
+</section>
+
+<!-- AI STUDIO -->
+<section id="ai" class="page hide">
+<div class="sectionhead"><h2>AI Studio</h2><span class="pill">GOOGLE GEMINI API</span></div>
+
+<div class="card" style="margin-bottom:14px">
+  <div class="row" style="justify-content:space-between">
+    <div>
+      <b>Sumber Materi untuk AI</b>
+      <p class="muted" style="margin:3px 0 0">Pilih materi dari Perpustakaan, unggah PDF/DOCX/JPG/PNG, atau tempel teks langsung.</p>
+    </div>
+    <button type="button" class="secondary" style="font-size:12px;padding:7px 11px" onclick="toggleBackendConfig()">⚙ Konfigurasi Backend & Keamanan</button>
+  </div>
+  <div id="backendConfigBox" class="hide" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
+    <div class="formgrid">
+      <label class="muted">URL Server Backend StudyBloom
+        <input id="backendUrlInput" class="field" placeholder="http://localhost:8787">
+      </label>
+      <label class="muted">Token Akses Backend (opsional, jika diset di .env server)
+        <input id="backendTokenInput" type="password" class="field" placeholder="Kosongkan jika tidak memakai token">
+      </label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button type="button" class="soft" onclick="saveBackendUrl()">Simpan & Cek Koneksi</button>
+      <span class="muted">API key Gemini hanya disimpan di server backend, tidak pernah di browser.</span>
+    </div>
+  </div>
+  <div class="formgrid" style="margin-top:12px">
+    <select id="aiMaterialSelect" class="field" onchange="loadMaterialIntoAI()"></select>
+    <input id="aiSubjectInput" class="field" placeholder="Mata pelajaran (misal: Biologi, Fisika, Sejarah)">
+    <input id="aiFileUpload" type="file" class="field full" accept=".pdf,.docx,.txt,.jpg,.jpeg,.png,.webp" onchange="extractUploadedFile(this,'aiSourceText','aiExtractStatus')">
+    <div id="aiExtractStatus" class="full muted">Mendukung ekstraksi teks PDF, DOCX, TXT dan OCR gambar JPG/PNG (maks. 10 MB).</div>
+    <textarea id="aiSourceText" class="field full" placeholder="Tempel teks materi pelajaran di sini atau pilih materi tersimpan di atas..."></textarea>
+  </div>
+</div>
+
+<div class="sub-tabs" role="tablist">
+  <button type="button" class="active" data-aitab="gen-quiz" onclick="switchAiTab('gen-quiz')">1. AI Question Generator</button>
+  <button type="button" data-aitab="gen-summary" onclick="switchAiTab('gen-summary')">2. AI Summary</button>
+  <button type="button" data-aitab="gen-cards" onclick="switchAiTab('gen-cards')">3. AI Flashcards</button>
+  <button type="button" data-aitab="gen-recall" onclick="switchAiTab('gen-recall')">4. AI Active Recall</button>
+  <button type="button" data-aitab="gen-explain" onclick="switchAiTab('gen-explain')">5. AI Explanation</button>
+  <button type="button" data-aitab="gen-assistant" onclick="switchAiTab('gen-assistant')">6. AI Study Assistant</button>
+</div>
+
+<!-- 1. AI QUESTION GENERATOR -->
+<div id="ai-tab-gen-quiz" class="card">
+  <h3>AI Question Generator</h3>
+  <p class="muted">Membuat soal otomatis lengkap dengan kunci jawaban dan pembahasan <b>hanya berdasarkan materi sumber</b>.</p>
+  <div class="formgrid">
+    <label class="muted">Jenis soal
+      <select id="aiQType" class="field">
+        <option value="pilihan_ganda" selected>Pilihan Ganda (4 opsi)</option>
+        <option value="benar_salah">Benar – Salah</option>
+        <option value="uraian">Uraian / Esai Singkat</option>
+        <option value="campuran">Campuran (PG, Benar-Salah & Uraian)</option>
+      </select>
+    </label>
+    <label class="muted">Jumlah soal
+      <select id="aiQCount" class="field">
+        <option value="5">5 soal</option>
+        <option value="10" selected>10 soal</option>
+        <option value="15">15 soal</option>
+        <option value="20">20 soal</option>
+        <option value="30">30 soal</option>
+      </select>
+    </label>
+    <label class="muted">Tingkat kesulitan
+      <select id="aiQDifficulty" class="field">
+        <option value="mudah">Mudah</option>
+        <option value="sedang" selected>Sedang</option>
+        <option value="sulit">Sulit</option>
+        <option value="campuran">Campuran</option>
+      </select>
+    </label>
+    <label class="muted">Topik / Bab (opsional)
+      <input id="aiQTopic" class="field" placeholder="Contoh: Hukum Newton">
+    </label>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button id="btnGenQuiz" onclick="runAiQuestionGenerator()">Buat Soal dengan AI</button>
+  </div>
+  <div id="aiQuizError"></div>
+  <div id="aiQuizOutput" style="margin-top:14px"></div>
+</div>
+
+<!-- 2. AI SUMMARY -->
+<div id="ai-tab-gen-summary" class="card hide">
+  <h3>AI Summary</h3>
+  <p class="muted">Menyusun ringkasan singkat, ringkasan lengkap, poin penting, definisi, rumus, contoh, dan kesimpulan.</p>
+  <div class="row">
+    <button id="btnGenSummary" onclick="runAiSummary()">Rangkum Materi dengan AI</button>
+  </div>
+  <div id="aiSummaryError"></div>
+  <div id="aiSummaryOutput" style="margin-top:14px"></div>
+</div>
+
+<!-- 3. AI FLASHCARDS -->
+<div id="ai-tab-gen-cards" class="card hide">
+  <h3>AI Flashcards</h3>
+  <p class="muted">Kartu tanya-jawab interaktif dengan fitur balik kartu, acak kartu, dan penilaian penguasaan materi.</p>
+  <div class="row">
+    <label class="muted">Jumlah kartu:
+      <select id="aiCardCount" class="field" style="width:auto;display:inline-block">
+        <option value="6">6 kartu</option>
+        <option value="10" selected>10 kartu</option>
+        <option value="15">15 kartu</option>
+      </select>
+    </label>
+    <button id="btnGenCards" onclick="runAiFlashcards()">Buat Flashcards AI</button>
+  </div>
+  <div id="aiCardsError"></div>
+  <div id="aiCardsOutput" style="margin-top:14px"></div>
+</div>
+
+<!-- 4. AI ACTIVE RECALL -->
+<div id="ai-tab-gen-recall" class="card hide">
+  <h3>AI Active Recall</h3>
+  <p class="muted">AI membuat pertanyaan terbuka dari materi, memeriksa jawaban uraianmu, memberikan koreksi, saran, dan menunjukkan konsep yang belum dikuasai.</p>
+  <div class="row">
+    <label class="muted">Jumlah pertanyaan:
+      <select id="aiRecallCount" class="field" style="width:auto;display:inline-block">
+        <option value="3">3 pertanyaan</option>
+        <option value="4" selected>4 pertanyaan</option>
+        <option value="5">5 pertanyaan</option>
+      </select>
+    </label>
+    <button id="btnGenAiRecall" onclick="runAiRecallQuestions()">Buat Pertanyaan Active Recall</button>
+  </div>
+  <div id="aiRecallError"></div>
+  <div id="aiRecallStage" style="margin-top:14px"></div>
+</div>
+
+<!-- 5. AI EXPLANATION -->
+<div id="ai-tab-gen-explain" class="card hide">
+  <h3>AI Explanation</h3>
+  <p class="muted">Menjelaskan materi atau soal dengan bahasa sederhana, langkah demi langkah, dan contoh yang relevan berdasarkan sumber materi.</p>
+  <div class="formgrid">
+    <label class="full muted">Pilih soal dari Bank Soal (opsional)
+      <select id="aiExplainBankSelect" class="field" onchange="fillExplainFromBank()">
+        <option value="">-- Tulis pertanyaan atau konsep secara manual --</option>
+      </select>
+    </label>
+    <textarea id="aiExplainQuestion" class="field full" placeholder="Tulis pertanyaan atau konsep yang ingin dijelaskan dengan bahasa sederhana..."></textarea>
+    <input id="aiExplainCorrect" class="field full" placeholder="Kunci jawaban / opsi yang ingin dibahas (opsional)">
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button id="btnGenExplain" onclick="runAiExplanation()">Jelaskan dengan AI</button>
+  </div>
+  <div id="aiExplainError"></div>
+  <div id="aiExplainOutput" style="margin-top:14px"></div>
+</div>
+
+<!-- 6. AI STUDY ASSISTANT -->
+<div id="ai-tab-gen-assistant" class="card hide">
+  <h3>AI Study Assistant</h3>
+  <p class="muted">Tanyakan apa saja tentang dokumen materi yang dipilih. AI mengutamakan dokumenmu dan akan berkata jujur jika informasi tidak ditemukan dalam materi.</p>
+  <div id="assistantChatBox" class="chat-box">
+    <div class="chat-msg ai">Halo! Pilih materi di bagian atas, lalu ajukan pertanyaanmu tentang isi dokumen tersebut.</div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <input id="assistantInput" class="field" style="flex:1" placeholder="Tanyakan isi materi yang diunggah..." onkeydown="if(event.key==='Enter')askAssistant()">
+    <button id="btnAskAssistant" onclick="askAssistant()">Kirim</button>
+    <button type="button" class="secondary" onclick="clearAssistantChat()">Reset Chat</button>
+  </div>
+  <div id="aiAssistantError"></div>
+</div>
+
+<div class="sectionhead"><h2>Riwayat Hasil AI Tersimpan</h2></div>
+<div id="aiHistoryList"></div>
+</section>
+
+<!-- SISTEM BELAJAR: JADWAL, TARGET, KALENDER & POMODORO -->
+<section id="planner" class="page hide">
+<div class="sectionhead"><h2>Jadwal, Target & Fokus Belajar</h2><span class="pill">POMODORO · KALENDER · TARGET</span></div>
+
+<div class="grid">
+  <div class="card">
+    <h3>Timer Pomodoro</h3>
+    <div class="row" style="margin-bottom:8px">
+      <button type="button" class="soft" onclick="setPomodoroMode(25,'Fokus Belajar')">Fokus 25m</button>
+      <button type="button" class="secondary" onclick="setPomodoroMode(5,'Istirahat Singkat')">Istirahat 5m</button>
+      <button type="button" class="secondary" onclick="setPomodoroMode(15,'Istirahat Panjang')">Istirahat 15m</button>
+    </div>
+    <div class="stat" id="pomoClock" style="font-size:36px;margin:10px 0">25:00</div>
+    <div class="muted" id="pomoLabel">Mode: Fokus Belajar</div>
+    <div class="row" style="margin-top:12px">
+      <button id="btnPomoStart" onclick="togglePomodoro()">Mulai</button>
+      <button type="button" class="secondary" onclick="resetPomodoro()">Reset</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Target Belajar</h3>
+    <label class="muted">Target sesi per hari
+      <input id="goalDailyInput" type="number" min="1" max="20" class="field" value="2">
+    </label>
+    <label class="muted" style="display:block;margin-top:8px">Target sesi per minggu
+      <input id="goalWeeklyInput" type="number" min="1" max="100" class="field" value="10">
+    </label>
+    <button style="margin-top:10px" onclick="saveStudyGoals()">Simpan Target</button>
+  </div>
+
+  <div class="card">
+    <h3>Konsistensi Belajar</h3>
+    <div class="stat" id="streakCount">0 hari</div>
+    <p class="muted" id="goalProgressSummary">Hari ini: 0 sesi · Minggu ini: 0 sesi</p>
+    <div class="progress"><span id="dailyGoalBar"></span></div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <h3>Tambah Jadwal & Pengingat Belajar</h3>
+  <div class="formgrid">
+    <input id="schedDate" type="date" class="field">
+    <input id="schedTime" type="time" class="field" value="16:00">
+    <input id="schedSubject" class="field" placeholder="Mata pelajaran">
+    <input id="schedTopic" class="field" placeholder="Materi / target yang akan dipelajari">
+    <div class="full row"><button onclick="addSchedule()">Tambah ke Jadwal & Kalender</button></div>
+  </div>
+  <div id="scheduleList" style="margin-top:14px"></div>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <div class="row" style="justify-content:space-between">
+    <h3 id="calendarMonthTitle">Kalender Belajar</h3>
+    <div class="row">
+      <button type="button" class="secondary" onclick="shiftCalendarMonth(-1)">← Bulan Lalu</button>
+      <button type="button" class="secondary" onclick="shiftCalendarMonth(1)">Bulan Depan →</button>
+    </div>
+  </div>
+  <div class="cal-grid" id="studyCalendarGrid"></div>
+</div>
+</section>
+
+<!-- CATATAN PINTAR -->
+<section id="notes" class="page hide"><div class="sectionhead"><h2>Catatan pintar</h2><span class="pill">PASTEL HIGHLIGHT</span></div><div class="card"><p class="muted">Pilih materi yang sudah disimpan untuk menyusun catatan terstruktur dengan penanda warna berbasis kata kunci, atau gunakan <b>AI Studio → AI Summary</b> untuk rangkuman AI.</p><select id="noteMaterial" class="field"></select><div class="row" style="margin-top:12px"><button onclick="makeNote()">Susun ulang catatan</button><button class="secondary" onclick="window.print()">Cetak / simpan PDF</button></div></div><div id="noteOutput" style="margin-top:15px"></div></section>
+
+<!-- SQ3R -->
+<section id="sq3r" class="page hide">
+<div class="sectionhead"><h2>Metode SQ3R</h2><span class="pill">5 LANGKAH BELAJAR</span></div>
+<div class="hero"><h1>Baca, tanyakan, lalu jelaskan kembali.</h1><p>Gunakan lembar kerja ini saat mempelajari satu bab. Jawaban ditulis dengan bahasamu sendiri, bukan sekadar memilih A–D.</p></div>
+<div class="step"><b>S</b><div><strong>Survey · Meninjau</strong><div class="muted">Amati sampul, daftar isi, judul bab, subjudul, dan gambar. Jangan membaca seluruh isi dulu.</div></div></div>
+<div class="step"><b>Q</b><div><strong>Question · Bertanya</strong><div class="muted">Ubah judul bab atau subjudul menjadi pertanyaan yang ingin kamu ketahui jawabannya.</div></div></div>
+<div class="step"><b>R</b><div><strong>Read · Membaca</strong><div class="muted">Baca materi untuk menemukan jawaban atas pertanyaan yang sudah dibuat.</div></div></div>
+<div class="step"><b>R</b><div><strong>Recite · Menuturkan</strong><div class="muted">Tutup buku, lalu jawab pertanyaan tanpa melihat materi. Gunakan kata-katamu sendiri.</div></div></div>
+<div class="step"><b>R</b><div><strong>Review · Mengulang</strong><div class="muted">Buka kembali materi. Periksa jawaban, lengkapi bagian yang kurang, dan tandai konsep yang belum dipahami.</div></div></div>
+<div class="card" style="margin-top:14px">
+<h3>Lembar kerja SQ3R</h3>
+<label class="muted">Pilih materi (opsional)<select id="sqMaterial" class="field"></select></label>
+<div class="formgrid" style="margin-top:10px">
+<label class="full">Judul bab / subbab<input id="sqTitle" class="field" placeholder="Contoh: Sistem Pencernaan Manusia"></label>
+<label class="full">S — Hasil pengamatan<textarea id="sqSurvey" class="field" placeholder="Catat sampul, daftar isi, judul, subjudul, atau gambar yang kamu amati."></textarea></label>
+<label class="full">Q — Pertanyaan yang kamu buat<textarea id="sqQuestion" class="field" placeholder="Ubah judul bab menjadi pertanyaan. Contoh: Bagaimana proses pencernaan makanan?"></textarea></label>
+<label class="full">R — Jawaban setelah membaca<textarea id="sqRead" class="field" placeholder="Tuliskan informasi dari materi yang menjawab pertanyaanmu."></textarea></label>
+<label class="full">R — Ceritakan kembali tanpa melihat buku<textarea id="sqRecite" class="field" placeholder="Tutup materi. Jelaskan kembali dengan kata-katamu sendiri."></textarea></label>
+<label class="full">R — Hasil pemeriksaan / perbaikan<textarea id="sqReview" class="field" placeholder="Apa yang sudah benar? Apa yang perlu ditambahkan atau diperbaiki?"></textarea></label>
+</div>
+<div class="row" style="margin-top:10px"><button onclick="saveSQ3R()">Simpan latihan SQ3R</button><span class="muted">Tersimpan di perangkat ini.</span></div>
+<div id="sqHistory" style="margin-top:14px"></div>
+</div></section>
+
+<!-- ACTIVE RECALL -->
+<section id="recall" class="page hide">
+<div class="sectionhead"><h2>Active Recall</h2><span class="pill">INGAT TANPA MELIHAT</span></div>
+<div class="card">
+<h3>1. Baca dan pahami materi</h3>
+<select id="recallMaterial" class="field"></select>
+<div class="row" style="margin-top:12px"><label>Durasi baca: <select id="duration" class="field" style="width:auto;display:inline-block"><option value="25">25 menit</option><option value="15">15 menit</option><option value="10">10 menit</option></select></label><label><input type="checkbox" id="useTimer" checked> Gunakan timer</label><button onclick="startFocus()">Mulai membaca</button></div>
+<div id="focusBox" class="tile hide" style="margin-top:13px"><div class="stat" id="clock">25:00</div><p class="muted">Baca materi pilihanmu. Setelah selesai, tutup buku atau materi sebelum melanjutkan.</p><button class="soft" onclick="finishFocus()">Saya selesai membaca</button></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h3>2. Tulis yang kamu ingat</h3>
+<p class="muted">Tutup materi. Tulis kembali konsep, definisi, proses, rumus, atau contoh yang masih kamu ingat dengan kata-katamu sendiri.</p>
+<textarea id="recallText" class="field" style="min-height:150px" placeholder="Tuliskan semua yang kamu ingat tanpa membuka materi..."></textarea>
+<div class="row" style="margin-top:10px"><button onclick="saveRecall()">Simpan catatan ingatan</button></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h3>3. Kerjakan 3 pertanyaan terbuka</h3>
+<p class="muted">Pertanyaan dibuat dari catatan yang kamu tulis. Untuk evaluasi & koreksi otomatis oleh AI, gunakan tab <b>AI Studio → 4. AI Active Recall</b>.</p>
+<button onclick="makeRecallQuestions()">Buat 3 pertanyaan</button>
+<div id="recallQuestions"></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h3>4. Periksa pemahamanmu</h3>
+<div class="tile"><b>Daftar pemeriksaan</b>
+<label class="checkline"><input type="checkbox" id="checkConcept"> Konsep utama sudah dijelaskan.</label>
+<label class="checkline"><input type="checkbox" id="checkDetail"> Fakta atau langkah penting tidak terlewat.</label>
+<label class="checkline"><input type="checkbox" id="checkOwnWords"> Jawaban ditulis dengan kata-kataku sendiri.</label>
+<label class="checkline"><input type="checkbox" id="checkCorrect"> Jawaban sudah dicocokkan dengan materi sumber.</label>
+</div>
+<button style="margin-top:10px" onclick="finishRecallReview()">Simpan hasil pemeriksaan</button>
+<div id="recallReviewStatus" class="muted" style="margin-top:8px"></div>
+</div>
+</section>
+
+<!-- KUIS & LATIHAN -->
+<section id="quiz" class="page hide">
+<div class="sectionhead"><h2>Kuis & latihan</h2><span class="pill">BANK SOAL + PENILAIAN</span></div>
+<div class="card"><h3>1. Tambahkan soal ke bank soal</h3><p class="muted">Masukkan soal secara manual atau buat otomatis lewat <b>AI Studio → 1. AI Question Generator</b>.</p>
+<div class="formgrid"><select id="quizMaterial" class="field full"></select><textarea id="qPrompt" class="field full" placeholder="Tulis pertanyaan..."></textarea>
+<input id="qA" class="field" placeholder="Pilihan A"><input id="qB" class="field" placeholder="Pilihan B"><input id="qC" class="field" placeholder="Pilihan C"><input id="qD" class="field" placeholder="Pilihan D">
+<select id="qCorrect" class="field"><option value="0">Kunci jawaban: A</option><option value="1">Kunci jawaban: B</option><option value="2">Kunci jawaban: C</option><option value="3">Kunci jawaban: D</option></select>
+<input id="qSource" class="field" placeholder="Sumber / halaman (opsional)"><input id="qTopic" class="field" placeholder="Topik / subbab untuk evaluasi"><textarea id="qExplain" class="field full" placeholder="Pembahasan singkat berdasarkan materi..."></textarea>
+<div class="full row"><button onclick="addQuestion()">Simpan soal</button><span class="muted">Tersimpan di perangkat ini.</span></div></div></div>
+<div class="sectionhead"><h2>Bank soal</h2><span id="questionCount" class="pill">0 soal</span></div><div id="questionList"></div>
+<div class="card" style="margin-top:14px"><h3>2. Mulai latihan / simulasi UAS</h3><div class="formgrid">
+<label class="muted">Jumlah soal<select id="quizCount" class="field"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option><option>Semua</option></select></label>
+<label class="muted">Waktu<select id="quizMinutes" class="field"><option value="0">Tanpa timer</option><option value="10">10 menit</option><option value="20">20 menit</option><option value="40">40 menit</option><option value="60">60 menit</option></select></label></div>
+<label class="muted" style="display:block;margin:10px 0"><input type="checkbox" id="quizRandom" checked> Acak urutan soal</label><button onclick="startQuiz()">Mulai kuis</button><div id="quizArea" style="margin-top:14px"></div></div>
+</section>
+
+<!-- EVALUASI -->
+<section id="progress" class="page hide">
+<div class="sectionhead"><h2>Evaluasi belajar</h2></div>
+<div class="grid"><div class="card"><div class="muted">Materi tersimpan</div><div class="stat" id="pMaterials">0</div></div><div class="card"><div class="muted">Catatan dibuat</div><div class="stat" id="pNotes">0</div></div><div class="card"><div class="muted">Sesi belajar & AI</div><div class="stat" id="pSessions">0</div></div></div>
+
+<div class="card" style="margin-top:14px">
+  <h3>Grafik Perkembangan Nilai Kuis</h3>
+  <div class="progress"><span id="progressBar"></span></div>
+  <p class="muted" id="progressText">Selesaikan kuis untuk melihat perkembangan nilai.</p>
+  <div id="scoreChart" class="bar-chart"></div>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <h3>Rekomendasi Materi untuk Dipelajari Kembali</h3>
+  <div id="studyRecommendations"></div>
+</div>
+
+<div class="card" style="margin-top:14px"><h3>Backup & Restore Data StudyBloom</h3><p class="muted">Ekspor seluruh data (materi, catatan, soal, hasil kuis, jadwal, dan hasil AI) secara berkala agar aman.</p><div class="row"><button onclick="exportBackup()">Ekspor Backup (.json)</button><label class="button secondary" style="cursor:pointer">Restore Backup<input id="importBackupFile" type="file" accept=".json,application/json" hidden onchange="importBackup(event)"></label></div></div>
+
+<div class="sectionhead"><h2>Hasil kuis</h2></div><div id="quizHistory"></div>
+<div class="sectionhead"><h2>Analisis materi & topik yang belum dikuasai</h2></div><div id="weakTopics"></div>
+<div class="sectionhead"><h2>Riwayat aktivitas belajar</h2></div><div id="history"></div>
+</section>
+
+</main></div></div>
+
+<!-- MODAL PRATINJAU MATERI -->
+<div id="previewModal" class="modal-backdrop hide" onclick="if(event.target===this)closePreviewModal()">
+  <div class="modal-card">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <span class="pill" id="previewSubject">MATA PELAJARAN</span>
+      <button type="button" class="secondary" onclick="closePreviewModal()">Tutup ✕</button>
+    </div>
+    <h2 id="previewTitle" style="margin:6px 0">Judul Materi</h2>
+    <p class="muted" id="previewMeta"></p>
+    <div id="previewBody" class="note" style="margin-top:12px;white-space:pre-wrap"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+const KEY='studybloom_v1';
+const BACKEND_URL_KEY='studybloom_backend_url';
+const BACKEND_TOKEN_KEY='studybloom_backend_token';
+const DEFAULT_BACKEND_URL=window.STUDYBLOOM_API_URL||localStorage.getItem(BACKEND_URL_KEY)||'http://localhost:8787';
+
+let data=JSON.parse(localStorage.getItem(KEY)||'{"materials":[],"notes":[],"sessions":[]}');
+data.questions=data.questions||[];
+data.results=data.results||[];
+data.aiHistory=data.aiHistory||[];
+data.schedules=data.schedules||[];
+data.goals=data.goals||{dailySessions:2,weeklySessions:10};
+data.activityDates=data.activityDates||[];
+
+let timer=null,remaining=1500,quizClock=null,activeQuiz=null,quizRemaining=0,editingQuestionId=null,editingMaterialId=null;
+let generatedQuestionsCache=[],flashcardDeck=[],flashcardIndex=0,flashcardFlipped=false,flashcardMastery={};
+let aiRecallItems=[],assistantHistory=[];
+let pomoInterval=null,pomoSeconds=25*60,pomoTotalSeconds=25*60,pomoModeLabel='Fokus Belajar',pomoRunning=false;
+let calDate=new Date();
+
+function todayISO(){return new Date().toISOString().slice(0,10)}
+function recordActivityToday(){
+  const d=todayISO();
+  data.activityDates.push(d);
+}
+function getBackendUrl(){return (localStorage.getItem(BACKEND_URL_KEY)||DEFAULT_BACKEND_URL).replace(/\/+$/,'')}
+function getBackendHeaders(isJson=true){
+  const h={};
+  if(isJson)h['Content-Type']='application/json';
+  const tok=(localStorage.getItem(BACKEND_TOKEN_KEY)||'').trim();
+  if(tok)h['X-StudyBloom-Token']=tok;
+  return h;
+}
+function toggleBackendConfig(){
+  const box=document.getElementById('backendConfigBox');
+  box.classList.toggle('hide');
+  document.getElementById('backendUrlInput').value=getBackendUrl();
+  document.getElementById('backendTokenInput').value=localStorage.getItem(BACKEND_TOKEN_KEY)||'';
+}
+function saveBackendUrl(){
+  const val=document.getElementById('backendUrlInput').value.trim().replace(/\/+$/,'');
+  const tok=document.getElementById('backendTokenInput').value.trim();
+  if(!val){toast('Masukkan URL backend yang valid.');return}
+  localStorage.setItem(BACKEND_URL_KEY,val);
+  localStorage.setItem(BACKEND_TOKEN_KEY,tok);
+  toast('Pengaturan backend disimpan.');
+  checkBackendHealth();
+}
+
+async function checkBackendHealth(){
+  const dot=document.getElementById('apiDot'),txt=document.getElementById('apiStatusText');
+  try{
+    const res=await fetch(getBackendUrl()+'/api/health');
+    const json=await res.json();
+    if(res.ok&&json.ok&&json.geminiConfigured){
+      dot.className='status-dot ok';
+      txt.textContent='AI Terhubung ('+(json.model||'Gemini')+')';
+    }else if(res.ok&&json.ok){
+      dot.className='status-dot err';
+      txt.textContent='Backend aktif · API Key belum diisi';
+    }else throw new Error();
+  }catch(_e){
+    dot.className='status-dot err';
+    txt.textContent='Backend AI offline';
+  }
+}
+
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));refresh();renderQuestionBank();renderAiHistory();renderPlanner()}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3200)}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function show(id){
+  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hide',x.id!==id));
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
+  if(id==='library')renderMaterials();
+  if(id==='notes'||id==='recall'||id==='quiz'||id==='ai'||id==='sq3r')fillSelects();
+  if(id==='progress')renderProgress();
+  if(id==='quiz')renderQuestionBank();
+  if(id==='ai'){fillExplainBankSelect();renderAiHistory();}
+  if(id==='planner')renderPlanner();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+
+/* --- B. PENGELOLAAN MATERI (PDF, DOCX, TXT, OCR JPG/PNG) --- */
+async function extractUploadedFile(inputEl,targetTextareaId,statusElId){
+  const file=inputEl.files?.[0];
+  if(!file)return;
+  const statusEl=document.getElementById(statusElId);
+  const isImg=/\.(jpg|jpeg|png|webp)$/i.test(file.name)||file.type.startsWith('image/');
+  statusEl.innerHTML=`<span class="row"><span class="spinner dark"></span> ${isImg?'Menjalankan OCR pada gambar':'Mengekstrak teks dokumen'} <b>${esc(file.name)}</b>...</span>`;
+  try{
+    const form=new FormData();
+    form.append('file',file);
+    const res=await fetch(getBackendUrl()+'/api/extract-document',{
+      method:'POST',
+      headers:getBackendHeaders(false),
+      body:form
+    });
+    const json=await res.json();
+    if(!res.ok||!json.ok)throw new Error(json.error||'Gagal membaca dokumen atau gambar.');
+    document.getElementById(targetTextareaId).value=json.text;
+    if(targetTextareaId==='matText'&&!document.getElementById('matTitle').value.trim()){
+      document.getElementById('matTitle').value=file.name.replace(/\.[^.]+$/,'');
+    }
+    statusEl.textContent=`Berhasil (${json.mode==='ocr'?'OCR Gambar':'Ekstraksi Dokumen'}): ${json.fileName} — ${json.charCount.toLocaleString('id-ID')} karakter terbaca.`;
+    toast(json.mode==='ocr'?'Teks gambar berhasil dibaca (OCR).':'Teks dokumen berhasil diekstrak.');
+  }catch(err){
+    statusEl.innerHTML='<span style="color:#a54e59">'+esc(err.message||'Gagal terhubung ke backend untuk memproses file.')+'</span>';
+    toast('Gagal memproses file.');
+  }
+}
+
+function addMaterial(){
+  let title=matTitle.value.trim(),subject=matSubject.value.trim(),text=matText.value.trim(),file=matFile.files[0];
+  if(!title||!subject){toast('Isi nama materi dan mata pelajaran.');return}
+  if(editingMaterialId){
+    const idx=data.materials.findIndex(x=>x.id===editingMaterialId);
+    if(idx>=0){
+      data.materials[idx]={...data.materials[idx],title,subject,source:matSource.value,text,file:file?file.name:data.materials[idx].file,updatedAt:new Date().toLocaleString('id-ID')};
+    }
+    editingMaterialId=null;
+    document.getElementById('matFormHeading').textContent='Simpan materi baru';
+    document.getElementById('btnSaveMaterial').textContent='Simpan materi';
+    document.getElementById('btnCancelEditMat').classList.add('hide');
+    toast('Perubahan materi disimpan.');
+  }else{
+    data.materials.unshift({id:Date.now(),title,subject,source:matSource.value,file:file?file.name:'',text,created:new Date().toLocaleString('id-ID')});
+    recordActivityToday();
+    toast('Materi tersimpan di perangkat ini.');
+  }
+  matTitle.value='';matSubject.value='';matText.value='';matFile.value='';
+  persist();fillSelects();renderMaterials();
+}
+
+function cancelEditMaterial(){
+  editingMaterialId=null;
+  matTitle.value='';matSubject.value='';matText.value='';matFile.value='';
+  document.getElementById('matFormHeading').textContent='Simpan materi baru';
+  document.getElementById('btnSaveMaterial').textContent='Simpan materi';
+  document.getElementById('btnCancelEditMat').classList.add('hide');
+}
+
+function renderMaterials(){
+  const subjSel=document.getElementById('filterSubject');
+  if(subjSel){
+    const cur=subjSel.value;
+    const subjects=[...new Set(data.materials.map(m=>m.subject).filter(Boolean))].sort();
+    subjSel.innerHTML='<option value="">Semua mata pelajaran</option>'+subjects.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    if(subjects.includes(cur))subjSel.value=cur;
+  }
+  const fSubj=(subjSel?.value||'').toLowerCase();
+  const q=(searchMat.value||'').toLowerCase();
+  const list=data.materials.filter(m=>{
+    const matchSubj=!fSubj||(m.subject||'').toLowerCase()===fSubj;
+    const matchQ=(m.title+' '+m.subject+' '+(m.text||'')).toLowerCase().includes(q);
+    return matchSubj&&matchQ;
+  });
+
+  if(!list.length){
+    materials.innerHTML='<div class="empty">Belum ada materi yang cocok. Unggah PDF, DOCX, TXT, gambar, atau tempel teks materi di atas.</div>';
+    return;
+  }
+
+  // Kelompokkan berdasarkan mata pelajaran
+  const grouped={};
+  list.forEach(m=>{const k=m.subject||'Umum';(grouped[k]=grouped[k]||[]).push(m)});
+  materials.innerHTML=Object.entries(grouped).map(([subj,items])=>`
+    <div style="margin-top:14px">
+      <div class="row" style="margin-bottom:6px"><span class="pill">${esc(subj)}</span><span class="muted">${items.length} materi</span></div>
+      ${items.map(m=>`<div class="material">
+        <div>
+          <strong>${esc(m.title)}</strong>
+          <span class="muted">${esc(m.source)} · ${esc(m.created)}</span>
+          <div class="muted">${m.text?m.text.length.toLocaleString('id-ID')+' karakter teks siap diproses AI':(m.file?'File: '+esc(m.file):'Belum ada teks materi')}</div>
+        </div>
+        <div class="row">
+          <button type="button" class="secondary" onclick="previewMaterial(${m.id})">Pratinjau</button>
+          <button type="button" class="soft" onclick="sendMaterialToAi(${m.id})">AI Studio ✦</button>
+          <button type="button" class="secondary" onclick="useMaterial(${m.id})">Edit</button>
+          <button type="button" class="danger" onclick="delMaterial(${m.id})">Hapus</button>
+        </div>
+      </div>`).join('')}
+    </div>
+  `).join('');
+}
+
+function previewMaterial(id){
+  const m=data.materials.find(x=>x.id===id);
+  if(!m)return;
+  document.getElementById('previewSubject').textContent=m.subject||'Umum';
+  document.getElementById('previewTitle').textContent=m.title;
+  document.getElementById('previewMeta').textContent=`${m.source} · Dibuat: ${m.created}${m.file?' · File: '+m.file:''}`;
+  document.getElementById('previewBody').textContent=m.text||'(Belum ada teks yang diekstrak pada materi ini)';
+  document.getElementById('previewModal').classList.remove('hide');
+}
+function closePreviewModal(){document.getElementById('previewModal').classList.add('hide')}
+
+function useMaterial(id){
+  let m=data.materials.find(x=>x.id===id);if(!m)return;
+  editingMaterialId=id;
+  matTitle.value=m.title;matSubject.value=m.subject;matText.value=m.text;
+  document.getElementById('matFormHeading').textContent='Edit materi: '+m.title;
+  document.getElementById('btnSaveMaterial').textContent='Simpan Perubahan';
+  document.getElementById('btnCancelEditMat').classList.remove('hide');
+  show('library');
+  toast('Mode edit materi aktif.');
+}
+function delMaterial(id){if(confirm('Hapus materi ini secara permanen? Catatan yang sudah dibuat tidak ikut dihapus.')){data.materials=data.materials.filter(m=>m.id!==id);persist();renderMaterials();toast('Materi dihapus.')}}
+function sendMaterialToAi(id){show('ai');const sel=document.getElementById('aiMaterialSelect');sel.value=String(id);loadMaterialIntoAI()}
+
+function fillSelects(){
+  ['noteMaterial','recallMaterial','quizMaterial','sqMaterial','aiMaterialSelect'].forEach(id=>{
+    let s=document.getElementById(id);if(!s)return;
+    let old=s.value;
+    const prefix=id==='aiMaterialSelect'?'<option value="">-- Pilih materi tersimpan (atau tempel teks manual) --</option>':'';
+    s.innerHTML=prefix+(data.materials.map(m=>`<option value="${m.id}">${esc(m.subject)} — ${esc(m.title)}</option>`).join('')||(id==='aiMaterialSelect'?'':'<option value="">Belum ada materi</option>'));
+    if([...s.options].some(o=>o.value===old))s.value=old;
+  });
+}
+
+/* --- A. AI STUDIO --- */
+function switchAiTab(tabName){
+  document.querySelectorAll('.sub-tabs button[data-aitab]').forEach(b=>b.classList.toggle('active',b.dataset.aitab===tabName));
+  ['gen-quiz','gen-summary','gen-cards','gen-recall','gen-explain','gen-assistant'].forEach(t=>{
+    document.getElementById('ai-tab-'+t).classList.toggle('hide',t!==tabName);
+  });
+}
+function loadMaterialIntoAI(){
+  const id=Number(document.getElementById('aiMaterialSelect').value);
+  const m=data.materials.find(x=>x.id===id);
+  if(!m)return;
+  document.getElementById('aiSubjectInput').value=m.subject||'';
+  document.getElementById('aiSourceText').value=m.text||'';
+}
+function setLoading(btnId,loading,idleLabel){
+  const btn=document.getElementById(btnId);
+  if(!btn)return;
+  btn.disabled=loading;
+  btn.innerHTML=loading?'<span class="spinner"></span> Sedang memproses AI...':idleLabel;
+}
+async function callAiEndpoint(endpoint,payload){
+  let res;
+  try{
+    res=await fetch(getBackendUrl()+endpoint,{
+      method:'POST',
+      headers:getBackendHeaders(true),
+      body:JSON.stringify(payload)
+    });
+  }catch(_netErr){
+    throw new Error('Gagal terhubung ke server backend AI ('+getBackendUrl()+'). Pastikan backend berjalan dan URL sudah benar.');
+  }
+  const json=await res.json().catch(()=>({ok:false,error:'Respons server tidak valid.'}));
+  if(!res.ok||!json.ok)throw new Error(json.error||'Permintaan AI gagal diproses.');
+  return json;
+}
+
+// 1. AI Question Generator (Pilihan Ganda, Benar-Salah, Uraian)
+async function runAiQuestionGenerator(){
+  const material=document.getElementById('aiSourceText').value.trim();
+  const subject=document.getElementById('aiSubjectInput').value.trim()||'Umum';
+  const count=Number(document.getElementById('aiQCount').value);
+  const difficulty=document.getElementById('aiQDifficulty').value;
+  const questionType=document.getElementById('aiQType').value;
+  const topic=document.getElementById('aiQTopic').value.trim();
+  const errBox=document.getElementById('aiQuizError'),outBox=document.getElementById('aiQuizOutput');
+  errBox.innerHTML='';
+
+  if(material.length<80){
+    errBox.innerHTML='<div class="alert-box">Masukkan atau unggah materi minimal 80 karakter terlebih dahulu.</div>';
+    return;
+  }
+
+  setLoading('btnGenQuiz',true,'Buat Soal dengan AI');
+  try{
+    const res=await callAiEndpoint('/api/ai/questions',{material,subject,count,difficulty,questionType,topic});
+    generatedQuestionsCache=res.questions.map(q=>({...q,subject,topic:q.topic||topic}));
+    recordActivityToday();
+    data.aiHistory.unshift({
+      id:Date.now(),kind:'questions',subject,
+      title:`${generatedQuestionsCache.length} Soal AI (${difficulty} · ${questionType})`,
+      created:new Date().toLocaleString('id-ID'),payload:generatedQuestionsCache
+    });
+    persist();
+    renderGeneratedQuestions(outBox,generatedQuestionsCache);
+    toast(`Berhasil membuat ${generatedQuestionsCache.length} soal.`);
+  }catch(err){
+    errBox.innerHTML='<div class="alert-box"><b>Gagal membuat soal:</b> '+esc(err.message)+'</div>';
+  }finally{
+    setLoading('btnGenQuiz',false,'Buat Soal dengan AI');
+  }
+}
+
+function renderGeneratedQuestions(container,questions){
+  const objCount=questions.filter(q=>q.type==='pilihan_ganda'||q.type==='benar_salah').length;
+  container.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:10px">
+    <span class="pill">${questions.length} SOAL DIHASILKAN AI</span>
+    ${objCount?`<button type="button" class="soft" onclick="saveGeneratedQuestionsToBank()">+ Simpan ${objCount} Soal Objektif ke Bank Soal</button>`:''}
+  </div>`+questions.map((q,i)=>{
+    let body='';
+    if(q.type==='pilihan_ganda'||q.type==='benar_salah'){
+      body=q.opts.map((o,j)=>`<div style="padding:6px 10px;margin:4px 0;border-radius:9px;background:${j===q.correct?'var(--green)':'#fff'};border:1px solid var(--line)">${q.type==='pilihan_ganda'?'ABCD'[j]+'. ':''}${esc(o)} ${j===q.correct?'<b>(Kunci)</b>':''}</div>`).join('');
+    }else{
+      body=`<div style="padding:9px 12px;margin:6px 0;border-radius:10px;background:var(--green)"><b>Kunci Jawaban Uraian:</b> ${esc(q.answerText)}</div>`;
+    }
+    return `<div class="tile" style="margin:10px 0">
+      <div class="row" style="justify-content:space-between"><span class="pill">${esc(q.type.replace('_',' '))} · ${esc(q.difficulty)}</span>${q.reference?`<span class="muted">Ref: ${esc(q.reference)}</span>`:''}</div>
+      <p><b>${i+1}. ${esc(q.prompt)}</b></p>
+      ${body}
+      <div class="muted" style="margin-top:6px"><b>Pembahasan:</b> ${esc(q.explanation)}</div>
+    </div>`;
+  }).join('');
+}
+
+function saveGeneratedQuestionsToBank(){
+  const objective=generatedQuestionsCache.filter(q=>q.type==='pilihan_ganda'||q.type==='benar_salah');
+  if(!objective.length)return;
+  let matId=Number(document.getElementById('aiMaterialSelect').value);
+  let m=data.materials.find(x=>x.id===matId);
+  if(!m){
+    const subject=document.getElementById('aiSubjectInput').value.trim()||'Materi AI';
+    const text=document.getElementById('aiSourceText').value.trim();
+    m={id:Date.now(),title:'Materi AI — '+new Date().toLocaleDateString('id-ID'),subject,source:'AI Studio',file:'',text,created:new Date().toLocaleString('id-ID')};
+    data.materials.unshift(m);
+  }
+  const now=Date.now();
+  objective.forEach((q,idx)=>{
+    data.questions.unshift({
+      id:now+idx,materialId:m.id,material:m.title,subject:m.subject,
+      prompt:q.prompt,opts:q.opts,correct:q.correct,explanation:q.explanation,
+      source:q.reference||'Gemini AI',topic:q.topic||m.title
+    });
+  });
+  persist();fillSelects();
+  toast(`${objective.length} soal ditambahkan ke Bank Soal.`);
+  show('quiz');
+  document.getElementById('quizMaterial').value=String(m.id);
+}
+
+// 2. AI Summary
+async function runAiSummary(){
+  const material=document.getElementById('aiSourceText').value.trim();
+  const subject=document.getElementById('aiSubjectInput').value.trim()||'Umum';
+  const matId=Number(document.getElementById('aiMaterialSelect').value);
+  const title=(data.materials.find(x=>x.id===matId)||{}).title||'Rangkuman Materi';
+  const errBox=document.getElementById('aiSummaryError'),outBox=document.getElementById('aiSummaryOutput');
+  errBox.innerHTML='';
+  if(material.length<80){errBox.innerHTML='<div class="alert-box">Masukkan atau unggah materi minimal 80 karakter terlebih dahulu.</div>';return}
+
+  setLoading('btnGenSummary',true,'Rangkum Materi dengan AI');
+  try{
+    const res=await callAiEndpoint('/api/ai/summary',{material,subject,title});
+    recordActivityToday();
+    data.aiHistory.unshift({id:Date.now(),kind:'summary',subject,title:`Ringkasan AI: ${title}`,created:new Date().toLocaleString('id-ID'),payload:res.summary});
+    persist();
+    renderSummaryView(outBox,res.summary,subject,title);
+    toast('Ringkasan AI berhasil dibuat.');
+  }catch(err){
+    errBox.innerHTML='<div class="alert-box"><b>Gagal merangkum:</b> '+esc(err.message)+'</div>';
+  }finally{
+    setLoading('btnGenSummary',false,'Rangkum Materi dengan AI');
+  }
+}
+
+function renderSummaryView(container,s,subject,title){
+  const defsHtml=s.definitions?.length?`<h4>Definisi & Istilah</h4><ul>${s.definitions.map(d=>`<li><b>${esc(d.term)}:</b> ${esc(d.meaning)}</li>`).join('')}</ul>`:'';
+  const formulasHtml=s.formulas?.length?`<h4>Rumus dalam Materi</h4>${s.formulas.map(f=>`<div class="formula-box"><b>${esc(f.name)}</b>: ${esc(f.expression)}<div class="muted">${esc(f.notes)}</div></div>`).join('')}`:'';
+  const examplesHtml=s.examples?.length?`<h4>Contoh</h4><ul>${s.examples.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:'';
+  const html=`<article class="note">
+    <span class="pill">${esc(subject)} · AI SUMMARY</span>
+    <h2>${esc(title)}</h2>
+    <div class="tile" style="margin:10px 0"><b>Ringkasan Singkat</b><p style="margin:6px 0 0">${esc(s.shortSummary)}</p></div>
+    <h4>Ringkasan Lengkap</h4>
+    <p>${esc(s.fullSummary).replace(/\n+/g,'</p><p>')}</p>
+    <h4>Poin Penting</h4>
+    <ul>${s.keyPoints.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+    ${defsHtml}${formulasHtml}${examplesHtml}
+    <h4>Kesimpulan</h4>
+    <p>${esc(s.conclusion)}</p>
+  </article>`;
+  container.innerHTML=html+`<div class="row" style="margin-top:10px"><button type="button" class="soft" onclick="saveAiSummaryToNotes()">Simpan ke Catatan Pintar</button></div>`;
+  window._lastAiSummaryHtml=html;window._lastAiSummaryMeta={subject,title};
+}
+function saveAiSummaryToNotes(){
+  if(!window._lastAiSummaryHtml)return;
+  data.notes.unshift({id:Date.now(),material:window._lastAiSummaryMeta.title,subject:window._lastAiSummaryMeta.subject,created:new Date().toLocaleString('id-ID'),html:window._lastAiSummaryHtml});
+  persist();toast('Ringkasan AI disimpan ke Catatan Pintar.');
+}
+
+// 3. AI Flashcards (Flip, Navigasi, Acak, Penilaian Penguasaan)
+async function runAiFlashcards(){
+  const material=document.getElementById('aiSourceText').value.trim();
+  const subject=document.getElementById('aiSubjectInput').value.trim()||'Umum';
+  const count=Number(document.getElementById('aiCardCount').value)||10;
+  const matId=Number(document.getElementById('aiMaterialSelect').value);
+  const title=(data.materials.find(x=>x.id===matId)||{}).title||'Kartu Belajar';
+  const errBox=document.getElementById('aiCardsError'),outBox=document.getElementById('aiCardsOutput');
+  errBox.innerHTML='';
+  if(material.length<80){errBox.innerHTML='<div class="alert-box">Masukkan atau unggah materi minimal 80 karakter terlebih dahulu.</div>';return}
+
+  setLoading('btnGenCards',true,'Buat Flashcards AI');
+  try{
+    const res=await callAiEndpoint('/api/ai/flashcards',{material,subject,title,count});
+    flashcardDeck=res.cards.map((c,idx)=>({...c,uid:idx}));
+    flashcardIndex=0;flashcardFlipped=false;flashcardMastery={};
+    recordActivityToday();
+    data.aiHistory.unshift({id:Date.now(),kind:'flashcards',subject,title:`${flashcardDeck.length} Flashcards: ${title}`,created:new Date().toLocaleString('id-ID'),payload:flashcardDeck});
+    persist();
+    renderFlashcardPlayer(outBox);
+    toast(`${flashcardDeck.length} flashcards siap dipelajari.`);
+  }catch(err){
+    errBox.innerHTML='<div class="alert-box"><b>Gagal membuat flashcards:</b> '+esc(err.message)+'</div>';
+  }finally{
+    setLoading('btnGenCards',false,'Buat Flashcards AI');
+  }
+}
+
+function renderFlashcardPlayer(container=document.getElementById('aiCardsOutput')){
+  if(!flashcardDeck.length){container.innerHTML='';return}
+  const card=flashcardDeck[flashcardIndex];
+  const masteredCount=Object.values(flashcardMastery).filter(v=>v==='mastered').length;
+  const reviewCount=Object.values(flashcardMastery).filter(v=>v==='review').length;
+  const status=flashcardMastery[card.uid];
+
+  container.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:10px">
+    <span class="pill">Kartu ${flashcardIndex+1} dari ${flashcardDeck.length}</span>
+    <span class="muted">Dikuasai: <b>${masteredCount}</b> · Perlu diulang: <b>${reviewCount}</b></span>
+  </div>
+  <div class="flashcard-stage ${flashcardFlipped?'flipped':''}" onclick="flipFlashcard()" role="button" tabindex="0">
+    <span class="pill" style="background:${flashcardFlipped?'var(--green)':'var(--lav)'}">${flashcardFlipped?'JAWABAN':'PERTANYAAN'}</span>
+    <h3>${esc(flashcardFlipped?card.back:card.front)}</h3>
+    ${!flashcardFlipped&&card.hint?`<p class="muted">Petunjuk: ${esc(card.hint)}</p>`:''}
+    <small class="muted" style="margin-top:8px">Klik kartu untuk membalik</small>
+  </div>
+  <div class="row" style="justify-content:center;margin-top:12px">
+    <button type="button" class="secondary" onclick="prevFlashcard()" ${flashcardIndex===0?'disabled':''}>← Sebelumnya</button>
+    <button type="button" class="soft" onclick="flipFlashcard()">↻ Balik Kartu</button>
+    <button type="button" class="secondary" onclick="shuffleFlashcards()">⇄ Acak Kartu</button>
+    <button type="button" class="secondary" onclick="nextFlashcard()" ${flashcardIndex>=flashcardDeck.length-1?'disabled':''}>Berikutnya →</button>
+  </div>
+  <div class="row" style="justify-content:center;margin-top:10px">
+    <span class="muted">Penilaian penguasaan:</span>
+    <button type="button" class="${status==='mastered'?'':'secondary'}" style="background:${status==='mastered'?'#3aa76d':''};color:${status==='mastered'?'#fff':''}" onclick="rateFlashcard('mastered')">✓ Sudah Dikuasai</button>
+    <button type="button" class="${status==='review'?'':'secondary'}" style="background:${status==='review'?'#d97706':''};color:${status==='review'?'#fff':''}" onclick="rateFlashcard('review')">↻ Perlu Diulang</button>
+  </div>`;
+}
+function flipFlashcard(){flashcardFlipped=!flashcardFlipped;renderFlashcardPlayer()}
+function prevFlashcard(){if(flashcardIndex>0){flashcardIndex--;flashcardFlipped=false;renderFlashcardPlayer()}}
+function nextFlashcard(){if(flashcardIndex<flashcardDeck.length-1){flashcardIndex++;flashcardFlipped=false;renderFlashcardPlayer()}}
+function shuffleFlashcards(){flashcardDeck=shuffleArray(flashcardDeck);flashcardIndex=0;flashcardFlipped=false;renderFlashcardPlayer();toast('Urutan kartu diacak.')}
+function rateFlashcard(level){
+  const card=flashcardDeck[flashcardIndex];
+  if(!card)return;
+  flashcardMastery[card.uid]=level;
+  if(flashcardIndex<flashcardDeck.length-1){flashcardIndex++;flashcardFlipped=false;}
+  renderFlashcardPlayer();
+}
+
+// 4. AI Active Recall
+async function runAiRecallQuestions(){
+  const material=document.getElementById('aiSourceText').value.trim();
+  const subject=document.getElementById('aiSubjectInput').value.trim()||'Umum';
+  const count=Number(document.getElementById('aiRecallCount').value)||4;
+  const errBox=document.getElementById('aiRecallError'),stage=document.getElementById('aiRecallStage');
+  errBox.innerHTML='';
+  if(material.length<60){errBox.innerHTML='<div class="alert-box">Pilih atau tempel materi minimal 60 karakter terlebih dahulu.</div>';return}
+
+  setLoading('btnGenAiRecall',true,'Buat Pertanyaan Active Recall');
+  try{
+    const res=await callAiEndpoint('/api/ai/recall-questions',{material,subject,count});
+    aiRecallItems=res.questions;
+    stage.innerHTML=`<div class="tile"><span class="pill">JAWAB DARI INGATANMU</span>
+      ${aiRecallItems.map((q,i)=>`<div class="recall-question"><b>${i+1}. ${esc(q.question)}</b><textarea class="field ai-recall-ans" data-idx="${i}" placeholder="Tulis jawabanmu dengan bahasamu sendiri..."></textarea></div>`).join('')}
+      <button id="btnGradeAiRecall" onclick="submitAiRecallForGrading()">Periksa & Nilai Jawaban dengan AI</button>
+      <div id="aiRecallGradeResult" style="margin-top:14px"></div>
+    </div>`;
+    toast('Pertanyaan Active Recall siap dikerjakan.');
+  }catch(err){
+    errBox.innerHTML='<div class="alert-box"><b>Gagal membuat pertanyaan:</b> '+esc(err.message)+'</div>';
+  }finally{
+    setLoading('btnGenAiRecall',false,'Buat Pertanyaan Active Recall');
+  }
+}
+
+async function submitAiRecallForGrading(){
+  const material=document.getElementById('aiSourceText').value.trim();
+  const subject=document.getElementById('aiSubjectInput').value.trim()||'Umum';
+  const ansEls=[...document.querySelectorAll('.ai-recall-ans')];
+  const items=aiRecallItems.map((q,i)=>({
+    question:q.question,
+    expectedConcept:q.expectedConcept,
+    userAnswer:(ansEls[i]?.value||'').trim()
+  }));
+  if(items.some(x=>x.userAnswer.length<3)){toast('Lengkapi semua jawaban sebelum diperiksa AI.');return}
+
+  setLoading('btnGradeAiRecall',true,'Periksa & Nilai Jawaban dengan AI');
+  try{
+    const res=await callAiEndpoint('/api/ai/recall-grade',{material,subject,items});
+    const rev=res.review;
+    recordActivityToday();
+    data.sessions.unshift({
+      id:Date.now(),kind:'ai-active-recall',material:subject,
+      created:new Date().toLocaleString('id-ID'),
+      text:`Skor AI Active Recall: ${rev.overallScore}/100. ${rev.generalFeedback}`,
+      weakConcepts:rev.weakConcepts||[]
+    });
+    persist();
+    document.getElementById('aiRecallGradeResult').innerHTML=`<div class="card">
+      <span class="pill">HASIL EVALUASI AI ACTIVE RECALL</span>
+      <div class="stat">${rev.overallScore}/100</div>
+      <p>${esc(rev.generalFeedback)}</p>
+      ${rev.weakConcepts?.length?`<div class="alert-box"><b>Konsep yang belum dikuasai:</b><ul>${rev.weakConcepts.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:'<div class="alert-box info">Semua konsep utama pada pertanyaan ini sudah dikuasai dengan baik!</div>'}
+      ${(rev.evaluations||[]).map((ev,idx)=>`<div class="tile" style="margin-top:10px">
+        <div class="row" style="justify-content:space-between"><b>Soal ${idx+1}</b><span class="pill">${esc(ev.status)} · Skor ${ev.score}/100</span></div>
+        <p style="margin:6px 0"><b>Koreksi:</b> ${esc(ev.correction)}</p>
+        <p class="muted" style="margin:0"><b>Saran:</b> ${esc(ev.suggestion)}</p>
+      </div>`).join('')}
+    </div>`;
+    toast('Penilaian AI Active Recall selesai.');
+  }catch(err){
+    document.getElementById('aiRecallGradeResult').innerHTML='<div class="alert-box"><b>Gagal memeriksa jawaban:</b> '+esc(err.message)+'</div>';
+  }finally{
+    setLoading('btnGradeAiRecall',false,'Periksa & Nilai Jawaban dengan AI');
+  }
+}
+
+// 5. AI Explanation
+function fillExplainBankSelect(){
+  const sel=document.getElementById('aiExplainBankSelect');if(!sel)return;
+  sel.innerHTML='<option value="">-- Tulis pertanyaan atau konsep secara manual --</option>'+
+    data.questions.map(q=>`<option value="${q.id}">${esc(q.subject)} — ${esc(q.prompt.slice(0,85))}</option>`).join('');
+}
+function fillExplainFromBank(){
+  const id=Number(document.getElementById('aiExplainBankSelect').value);
+  const q=data.questions.find(x=>x.id===id);if(!q)return;
+  document.getElementById('aiExplainQuestion').value=q.prompt;
+  document.getElementById('aiExplainCorrect').value=('ABCD'[q.correct])+'. '+q.opts[q.correct];
+  if(!document.getElementById('aiSubjectInput').value.trim())document.getElementById('aiSubjectInput').value=q.subject||'';
+}
+function explainQuizResultItem(prompt,correctLabel){
+  show('ai');switchAiTab('gen-explain');
+  document.getElementById('aiExplainQuestion').value=prompt;
+  document.getElementById('aiExplainCorrect').value=correctLabel;
+  runAiExplanation();
+}
+async function runAiExplanation(){
+  const question=document.getElementById('aiExplainQuestion').value.trim();
+  const correctAnswer=document.getElementById('aiExplainCorrect').value.trim();
+  const material=document.getElementById('aiSourceText').value.trim();
+  const subject=document.getElementById('aiSubjectInput').value.trim()||'Umum';
+  const bankId=Number(document.getElementById('aiExplainBankSelect').value);
+  const bankQ=data.questions.find(x=>x.id===bankId);
+  const options=bankQ&&bankQ.prompt===question?bankQ.opts:[];
+  const errBox=document.getElementById('aiExplainError'),outBox=document.getElementById('aiExplainOutput');
+  errBox.innerHTML='';
+  if(question.length<6){errBox.innerHTML='<div class="alert-box">Tulis pertanyaan atau konsep minimal 6 karakter terlebih dahulu.</div>';return}
+
+  setLoading('btnGenExplain',true,'Jelaskan dengan AI');
+  try{
+    const res=await callAiEndpoint('/api/ai/explain',{question,options,correctAnswer,material,subject});
+    recordActivityToday();
+    data.aiHistory.unshift({id:Date.now(),kind:'explanation',subject,title:`Penjelasan AI: ${question.slice(0,65)}`,created:new Date().toLocaleString('id-ID'),payload:res.explanation});
+    persist();
+    renderExplanationView(outBox,res.explanation);
+    toast('Penjelasan bertahap siap.');
+  }catch(err){
+    errBox.innerHTML='<div class="alert-box"><b>Gagal membuat penjelasan:</b> '+esc(err.message)+'</div>';
+  }finally{
+    setLoading('btnGenExplain',false,'Jelaskan dengan AI');
+  }
+}
+function renderExplanationView(container,ex){
+  container.innerHTML=`<div class="tile">
+    <span class="pill">PENJELASAN BERTAHAP</span>
+    <p style="margin-top:10px"><b>Penjelasan Sederhana:</b> ${esc(ex.simpleSummary)}</p>
+    ${(ex.steps||[]).map(st=>`<div class="step"><b>${st.stepNumber}</b><div><strong>${esc(st.title)}</strong><div style="color:var(--ink)">${esc(st.detail)}</div></div></div>`).join('')}
+    ${ex.relevantExample?`<div class="tile" style="margin-top:10px;background:#f4f9ff"><b>Contoh Relevan:</b><p style="margin:5px 0 0">${esc(ex.relevantExample)}</p></div>`:''}
+    <div class="alert-box info">
+      <div><b>Poin Kunci:</b> ${esc(ex.keyTakeaway)}</div>
+      <div style="margin-top:6px"><b>Hal yang Sering Keliru:</b> ${esc(ex.commonMistake)}</div>
+    </div>
+  </div>`;
+}
+
+// 6. AI Study Assistant
+function clearAssistantChat(){
+  assistantHistory=[];
+  document.getElementById('assistantChatBox').innerHTML='<div class="chat-msg ai">Percakapan direset. Silakan ajukan pertanyaan baru tentang materi yang dipilih.</div>';
+}
+async function askAssistant(){
+  const inp=document.getElementById('assistantInput');
+  const question=inp.value.trim();
+  const material=document.getElementById('aiSourceText').value.trim();
+  const subject=document.getElementById('aiSubjectInput').value.trim()||'Umum';
+  const matId=Number(document.getElementById('aiMaterialSelect').value);
+  const title=(data.materials.find(x=>x.id===matId)||{}).title||'Dokumen Materi';
+  const errBox=document.getElementById('aiAssistantError');
+  const chatBox=document.getElementById('assistantChatBox');
+  errBox.innerHTML='';
+
+  if(!question)return;
+  if(material.length<40){
+    errBox.innerHTML='<div class="alert-box">Pilih materi dari Perpustakaan atau tempel teks materi terlebih dahulu agar AI dapat menjawab berdasarkan sumber dokumen.</div>';
+    return;
+  }
+
+  inp.value='';
+  chatBox.innerHTML+=`<div class="chat-msg user">${esc(question)}</div>`;
+  chatBox.scrollTop=chatBox.scrollHeight;
+  setLoading('btnAskAssistant',true,'Kirim');
+
+  try{
+    const res=await callAiEndpoint('/api/ai/assistant',{question,material,title,subject,history:assistantHistory});
+    const rep=res.reply;
+    assistantHistory.push({role:'user',text:question},{role:'assistant',text:rep.answer});
+    recordActivityToday();persist();
+    const badge=rep.foundInMaterial
+      ?'<span class="pill" style="background:var(--green)">Ditemukan dalam materi</span>'
+      :'<span class="pill" style="background:var(--pink)">Tidak ditemukan dalam materi</span>';
+    const quote=rep.citedQuote?`<div class="muted" style="margin-top:6px;border-left:3px solid var(--purple);padding-left:8px">Rujukan: “${esc(rep.citedQuote)}”</div>`:'';
+    chatBox.innerHTML+=`<div class="chat-msg ai">${badge}<div style="margin-top:6px">${esc(rep.answer).replace(/\n+/g,'<br>')}</div>${quote}</div>`;
+    chatBox.scrollTop=chatBox.scrollHeight;
+  }catch(err){
+    errBox.innerHTML='<div class="alert-box"><b>Gagal memproses pertanyaan:</b> '+esc(err.message)+'</div>';
+  }finally{
+    setLoading('btnAskAssistant',false,'Kirim');
+  }
+}
+
+function renderAiHistory(){
+  const box=document.getElementById('aiHistoryList');if(!box)return;
+  box.innerHTML=data.aiHistory.length
+    ?data.aiHistory.slice(0,12).map(item=>`<div class="material">
+      <div><strong>${esc(item.title)}</strong><span class="muted">${esc(item.subject)} · ${esc(item.created)}</span></div>
+      <div class="row">
+        <button type="button" class="soft" onclick="openAiHistoryItem(${item.id})">Buka</button>
+        <button type="button" class="danger" onclick="deleteAiHistoryItem(${item.id})">Hapus</button>
+      </div>
+    </div>`).join('')
+    :'<div class="empty">Belum ada hasil AI yang tersimpan.</div>';
+}
+function openAiHistoryItem(id){
+  const item=data.aiHistory.find(x=>x.id===id);if(!item)return;
+  if(item.kind==='questions'){switchAiTab('gen-quiz');generatedQuestionsCache=item.payload;renderGeneratedQuestions(document.getElementById('aiQuizOutput'),item.payload)}
+  else if(item.kind==='summary'){switchAiTab('gen-summary');renderSummaryView(document.getElementById('aiSummaryOutput'),item.payload,item.subject,item.title)}
+  else if(item.kind==='flashcards'){switchAiTab('gen-cards');flashcardDeck=item.payload.map((c,i)=>({...c,uid:i}));flashcardIndex=0;flashcardFlipped=false;flashcardMastery={};renderFlashcardPlayer(document.getElementById('aiCardsOutput'))}
+  else if(item.kind==='explanation'){switchAiTab('gen-explain');renderExplanationView(document.getElementById('aiExplainOutput'),item.payload)}
+}
+function deleteAiHistoryItem(id){if(confirm('Hapus riwayat AI ini?')){data.aiHistory=data.aiHistory.filter(x=>x.id!==id);persist()}}
+
+/* --- C. SISTEM BELAJAR: POMODORO, JADWAL, TARGET & KALENDER --- */
+function setPomodoroMode(minutes,label){
+  clearInterval(pomoInterval);pomoRunning=false;
+  pomoSeconds=minutes*60;pomoTotalSeconds=minutes*60;pomoModeLabel=label;
+  document.getElementById('pomoClock').textContent=formatTime(pomoSeconds);
+  document.getElementById('pomoLabel').textContent='Mode: '+label;
+  document.getElementById('btnPomoStart').textContent='Mulai';
+}
+function togglePomodoro(){
+  const btn=document.getElementById('btnPomoStart');
+  if(pomoRunning){
+    clearInterval(pomoInterval);pomoRunning=false;btn.textContent='Lanjutkan';return;
+  }
+  pomoRunning=true;btn.textContent='Jeda';
+  pomoInterval=setInterval(()=>{
+    pomoSeconds--;
+    document.getElementById('pomoClock').textContent=formatTime(Math.max(pomoSeconds,0));
+    if(pomoSeconds<=0){
+      clearInterval(pomoInterval);pomoRunning=false;btn.textContent='Mulai';
+      if(pomoModeLabel==='Fokus Belajar'){
+        recordActivityToday();
+        data.sessions.unshift({id:Date.now(),kind:'pomodoro',material:'Sesi Fokus Pomodoro (25 menit)',text:'Selesai 1 siklus fokus Pomodoro.',created:new Date().toLocaleString('id-ID')});
+        persist();
+      }
+      toast(`Waktu ${pomoModeLabel} selesai!`);
+    }
+  },1000);
+}
+function resetPomodoro(){
+  clearInterval(pomoInterval);pomoRunning=false;
+  pomoSeconds=pomoTotalSeconds;
+  document.getElementById('pomoClock').textContent=formatTime(pomoSeconds);
+  document.getElementById('btnPomoStart').textContent='Mulai';
+}
+
+function saveStudyGoals(){
+  const daily=Math.max(1,Number(document.getElementById('goalDailyInput').value)||2);
+  const weekly=Math.max(daily,Number(document.getElementById('goalWeeklyInput').value)||10);
+  data.goals={dailySessions:daily,weeklySessions:weekly};
+  persist();toast('Target belajar harian & mingguan diperbarui.');
+}
+
+function addSchedule(){
+  const date=document.getElementById('schedDate').value;
+  const time=document.getElementById('schedTime').value||'16:00';
+  const subject=document.getElementById('schedSubject').value.trim();
+  const topic=document.getElementById('schedTopic').value.trim();
+  if(!date||!subject||!topic){toast('Lengkapi tanggal, mata pelajaran, dan materi jadwal.');return}
+  data.schedules.push({id:Date.now(),date,time,subject,topic,done:false});
+  data.schedules.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  document.getElementById('schedSubject').value='';
+  document.getElementById('schedTopic').value='';
+  persist();toast('Jadwal belajar ditambahkan.');
+}
+function toggleScheduleDone(id){
+  const item=data.schedules.find(x=>x.id===id);if(!item)return;
+  item.done=!item.done;
+  if(item.done)recordActivityToday();
+  persist();
+}
+function deleteSchedule(id){
+  if(confirm('Hapus jadwal belajar ini?')){data.schedules=data.schedules.filter(x=>x.id!==id);persist()}
+}
+function shiftCalendarMonth(delta){
+  calDate=new Date(calDate.getFullYear(),calDate.getMonth()+delta,1);
+  renderPlanner();
+}
+
+function calculateStreak(){
+  const uniqueDays=[...new Set(data.activityDates)].sort().reverse();
+  if(!uniqueDays.length)return 0;
+  let streak=0;
+  let cursor=new Date();
+  const todayStr=cursor.toISOString().slice(0,10);
+  if(uniqueDays[0]!==todayStr){
+    cursor.setDate(cursor.getDate()-1);
+    if(uniqueDays[0]!==cursor.toISOString().slice(0,10))return 0;
+  }
+  const setDays=new Set(uniqueDays);
+  while(setDays.has(cursor.toISOString().slice(0,10))){
+    streak++;
+    cursor.setDate(cursor.getDate()-1);
+  }
+  return streak;
+}
+
+function renderPlanner(){
+  const dInput=document.getElementById('schedDate');
+  if(dInput&&!dInput.value)dInput.value=todayISO();
+  const gDaily=document.getElementById('goalDailyInput'),gWeekly=document.getElementById('goalWeeklyInput');
+  if(gDaily)gDaily.value=data.goals.dailySessions||2;
+  if(gWeekly)gWeekly.value=data.goals.weeklySessions||10;
+
+  const today=todayISO();
+  const todayCount=data.activityDates.filter(d=>d===today).length;
+  const weekAgo=new Date();weekAgo.setDate(weekAgo.getDate()-6);
+  const weekStr=weekAgo.toISOString().slice(0,10);
+  const weekCount=data.activityDates.filter(d=>d>=weekStr).length;
+  const streak=calculateStreak();
+
+  const scEl=document.getElementById('streakCount');if(scEl)scEl.textContent=`${streak} hari`;
+  const gpEl=document.getElementById('goalProgressSummary');
+  if(gpEl)gpEl.textContent=`Hari ini: ${todayCount}/${data.goals.dailySessions} sesi · 7 hari terakhir: ${weekCount}/${data.goals.weeklySessions} sesi`;
+  const barEl=document.getElementById('dailyGoalBar');
+  if(barEl)barEl.style.width=Math.min(100,Math.round((todayCount/(data.goals.dailySessions||1))*100))+'%';
+
+  // Update Home reminders & goal card
+  const hTitle=document.getElementById('homeGoalTitle');
+  if(hTitle)hTitle.textContent=`Target harian: ${todayCount} / ${data.goals.dailySessions} sesi · Konsistensi ${streak} hari`;
+  const dueToday=data.schedules.filter(s=>!s.done&&s.date<=today);
+  const banner=document.getElementById('dueReminderBanner');
+  if(banner){
+    if(dueToday.length){
+      banner.classList.remove('hide');
+      banner.innerHTML=`<b>Pengingat Belajar (${dueToday.length} jadwal jatuh tempo/hari ini):</b> ${dueToday.slice(0,3).map(s=>`${esc(s.subject)} — ${esc(s.topic)} (${s.date} ${s.time})`).join(' · ')}`;
+    }else banner.classList.add('hide');
+  }
+
+  const sList=document.getElementById('scheduleList');
+  if(sList){
+    sList.innerHTML=data.schedules.length?data.schedules.map(s=>`<div class="material">
+      <div>
+        <strong style="${s.done?'text-decoration:line-through;opacity:.65':''}">${esc(s.subject)} — ${esc(s.topic)}</strong>
+        <span class="muted">${esc(s.date)} pukul ${esc(s.time)} · ${s.done?'Selesai':'Terjadwal'}</span>
+      </div>
+      <div class="row">
+        <button type="button" class="${s.done?'secondary':'soft'}" onclick="toggleScheduleDone(${s.id})">${s.done?'✓ Selesai':'Tandai Selesai'}</button>
+        <button type="button" class="danger" onclick="deleteSchedule(${s.id})">Hapus</button>
+      </div>
+    </div>`).join(''):'<div class="empty">Belum ada jadwal belajar. Tambahkan jadwal di atas untuk pengingat dan kalender.</div>';
+  }
+
+  // Render Kalender Bulanan
+  const calGrid=document.getElementById('studyCalendarGrid');
+  const calTitle=document.getElementById('calendarMonthTitle');
+  if(calGrid&&calTitle){
+    const year=calDate.getFullYear(),month=calDate.getMonth();
+    calTitle.textContent='Kalender Belajar — '+calDate.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+    const firstDay=new Date(year,month,1).getDay();
+    const daysInMonth=new Date(year,month+1,0).getDate();
+    const dayNames=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+    let cells=dayNames.map(d=>`<div class="cal-head">${d}</div>`).join('');
+    for(let i=0;i<firstDay;i++)cells+='<div></div>';
+    for(let day=1;day<=daysInMonth;day++){
+      const iso=`${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+      const plans=data.schedules.filter(s=>s.date===iso);
+      const actCount=data.activityDates.filter(d=>d===iso).length;
+      cells+=`<div class="cal-cell ${iso===today?'today':''} ${plans.length?'has-plan':''}">
+        <b>${day}</b>${actCount?` <span style="color:#3aa76d">●${actCount}</span>`:''}
+        ${plans.slice(0,2).map(p=>`<div style="font-size:10px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.subject)}</div>`).join('')}
+      </div>`;
+    }
+    calGrid.innerHTML=cells;
+  }
+}
+
+/* --- D. FITUR LAMA: CATATAN, SQ3R, ACTIVE RECALL, KUIS --- */
+function makeNote(){
+  let m=data.materials.find(x=>x.id==noteMaterial.value);
+  if(!m){toast('Simpan materi terlebih dahulu.');return}
+  if(!m.text){toast('Materi ini belum memiliki teks.');return}
+  let lines=m.text.split(/\n+/).map(x=>x.trim()).filter(Boolean),html=`<article class="note"><span class="pill">${esc(m.subject)}</span><h2>${esc(m.title)}</h2><p class="muted">Disusun dari materi: ${esc(m.title)} · ${esc(m.source)}</p>`;
+  lines.forEach(line=>{let t=esc(line);if(line.length<75&&(/:$/.test(line)||line===line.toUpperCase()))html+=`<h3>${t}</h3>`;else{t=t.replace(/(pengertian|definisi|adalah|merupakan)/gi,'<span class="hl-y">$1</span>').replace(/(penting|harus|wajib|perlu|ingat)/gi,'<span class="hl-p">$1</span>').replace(/(rumus|formula|persamaan)/gi,'<span class="hl-g">$1</span>').replace(/(contoh|misalnya)/gi,'<span class="hl-b">$1</span>');html+=`<p>${t}</p>`}});
+  html+='</article>';noteOutput.innerHTML=html;
+  data.notes.unshift({id:Date.now(),material:m.title,subject:m.subject,created:new Date().toLocaleString('id-ID'),html});
+  recordActivityToday();persist();toast('Catatan tersusun dan tersimpan.');
+}
+
+function startFocus(){let m=recallMaterial.value;if(!m){toast('Simpan materi terlebih dahulu.');return}let mins=+duration.value;remaining=mins*60;focusBox.classList.remove('hide');clearInterval(timer);if(useTimer.checked){tick();timer=setInterval(tick,1000)}else clock.textContent='Timer nonaktif';}
+function tick(){clock.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');if(remaining<=0){clearInterval(timer);remaining=0;clock.textContent='00:00';toast('Waktu membaca selesai.');return}remaining--}
+function finishFocus(){clearInterval(timer);focusBox.classList.add('hide');recallText.focus();toast('Sekarang tulis dari ingatan.')}
+function saveRecall(){
+  let t=recallText.value.trim();if(!t){toast('Tulis dulu hal yang kamu ingat.');return}
+  const material=(data.materials.find(m=>m.id==recallMaterial.value)||{}).title||'Materi';
+  data.sessions.unshift({id:Date.now(),text:t,created:new Date().toLocaleString('id-ID'),material,kind:'active-recall'});
+  recordActivityToday();persist();toast('Catatan Active Recall tersimpan.');
+}
+function makeRecallQuestions(){
+  const t=recallText.value.trim();if(t.length<40){toast('Catatan terlalu singkat.');return}
+  const clean=t.replace(/\s+/g,' ').trim();
+  const sentences=clean.split(/(?<=[.!?])\s+/).filter(x=>x.length>18);
+  const snippets=sentences.length?sentences.slice(0,5):[clean.slice(0,220)];
+  const prompts=[
+    {q:'Jelaskan gagasan utama dari catatanmu. Apa inti materi yang kamu pahami?',basis:snippets[0]},
+    {q:'Uraikan salah satu konsep, proses, atau hubungan penting yang kamu tulis.',basis:snippets[Math.min(1,snippets.length-1)]},
+    {q:'Berikan contoh atau penerapan dari materi tersebut.',basis:snippets[Math.min(2,snippets.length-1)]}
+  ];
+  window.recallDraft={created:Date.now(),material:(data.materials.find(m=>m.id==recallMaterial.value)||{}).title||'Materi',source:clean,answers:['','','']};
+  recallQuestions.innerHTML='<div class="tile" style="margin-top:12px"><span class="pill">3 PERTANYAAN TERBUKA</span>'+prompts.map((x,i)=>`<div class="recall-question"><b>${i+1}. ${esc(x.q)}</b><p class="muted" style="margin:7px 0">Berdasarkan bagian catatan: “${esc(x.basis.slice(0,230))}${x.basis.length>230?'…':''}”</p><textarea class="field recall-answer" data-index="${i}" placeholder="Tulis jawabanmu..."></textarea></div>`).join('')+'<button onclick="submitRecallAnswers()">Selesai menjawab</button><div id="recallAnswerResult"></div></div>';
+}
+function submitRecallAnswers(){
+  if(!window.recallDraft){toast('Buat pertanyaan terlebih dahulu.');return}
+  const answers=[...document.querySelectorAll('.recall-answer')].map(x=>x.value.trim());
+  if(answers.some(x=>!x)){toast('Jawab ketiga pertanyaan terlebih dahulu.');return}
+  window.recallDraft.answers=answers;
+  data.sessions.unshift({id:Date.now(),kind:'active-recall-quiz',material:window.recallDraft.material,created:new Date().toLocaleString('id-ID'),source:window.recallDraft.source,questions:answers});
+  recordActivityToday();persist();
+  document.getElementById('recallAnswerResult').innerHTML='<div class="tile" style="margin-top:10px"><b>Jawaban tersimpan.</b><p class="muted">Buka kembali materi dan bandingkan jawabanmu.</p></div>';
+  toast('Jawaban Active Recall tersimpan.');
+}
+function finishRecallReview(){
+  const ids=['checkConcept','checkDetail','checkOwnWords','checkCorrect'];
+  const checked=ids.filter(id=>document.getElementById(id)?.checked).length;
+  const status=document.getElementById('recallReviewStatus');
+  if(status)status.textContent=`Pemeriksaan: ${checked} dari 4 kriteria terpenuhi.`;
+  if(window.recallDraft){
+    data.sessions.unshift({id:Date.now(),kind:'active-recall-review',material:window.recallDraft.material,created:new Date().toLocaleString('id-ID'),checks:ids.map(id=>!!document.getElementById(id)?.checked)});
+    persist();
+  }
+}
+function saveSQ3R(){
+  const ids=['sqTitle','sqSurvey','sqQuestion','sqRead','sqRecite','sqReview'];
+  const values=ids.map(id=>document.getElementById(id).value.trim());
+  if(!values[0]||!values[2]){toast('Isi judul bab dan pertanyaan SQ3R terlebih dahulu.');return}
+  data.sessions.unshift({id:Date.now(),kind:'sq3r',material:(data.materials.find(m=>m.id==document.getElementById('sqMaterial').value)||{}).title||'Materi',title:values[0],survey:values[1],question:values[2],read:values[3],recite:values[4],review:values[5],created:new Date().toLocaleString('id-ID')});
+  recordActivityToday();persist();renderSQ3RHistory();toast('Latihan SQ3R tersimpan.');
+}
+function renderSQ3RHistory(){
+  const box=document.getElementById('sqHistory');if(!box)return;
+  const items=(data.sessions||[]).filter(x=>x.kind==='sq3r').slice(0,5);
+  box.innerHTML=items.length?'<h4>Latihan SQ3R tersimpan</h4>'+items.map(x=>`<div class="tile" style="margin:8px 0"><b>${esc(x.title||'Latihan SQ3R')}</b><p class="muted">${esc(x.material||'Materi')} · ${esc(x.created||'')}</p><p><b>Pertanyaan:</b> ${esc(x.question||'')}</p><p><b>Recite:</b> ${esc((x.recite||'Belum diisi').slice(0,220))}</p></div>`).join(''):'<p class="muted">Belum ada latihan SQ3R yang disimpan.</p>';
+}
+
+function addQuestion(){
+  const materialId=Number(document.getElementById('quizMaterial').value),prompt=document.getElementById('qPrompt').value.trim();
+  const opts=['qA','qB','qC','qD'].map(id=>document.getElementById(id).value.trim()),correct=Number(document.getElementById('qCorrect').value),explanation=document.getElementById('qExplain').value.trim();
+  const source=document.getElementById('qSource').value.trim(),topic=document.getElementById('qTopic').value.trim();
+  if(!materialId){toast('Pilih materi terlebih dahulu.');return}
+  if(!prompt||opts.some(x=>!x)||!explanation){toast('Lengkapi pertanyaan, empat pilihan, dan pembahasan.');return}
+  const m=data.materials.find(x=>x.id===materialId);
+  if(editingQuestionId){
+    const idx=data.questions.findIndex(x=>x.id===editingQuestionId);
+    if(idx>=0)data.questions[idx]={...data.questions[idx],materialId,material:m?.title||'',subject:m?.subject||'',prompt,opts,correct,explanation,source,topic};
+  }else{
+    data.questions.unshift({id:Date.now(),materialId,material:m?.title||'',subject:m?.subject||'',prompt,opts,correct,explanation,source,topic});
+  }
+  ['qPrompt','qA','qB','qC','qD','qExplain','qSource','qTopic'].forEach(id=>document.getElementById(id).value='');
+  editingQuestionId=null;
+  const saveBtn=document.querySelector('#quiz .formgrid button');if(saveBtn)saveBtn.textContent='Simpan soal';
+  persist();toast('Soal berhasil disimpan.');
+}
+function renderQuestionBank(){
+  const list=document.getElementById('questionList');if(!list)return;
+  document.getElementById('questionCount').textContent=data.questions.length+' soal';
+  list.innerHTML=data.questions.length?data.questions.map(q=>`<div class="material"><div><strong>${esc(q.subject)} · ${esc(q.material)}</strong><div>${esc(q.prompt)}</div><span class="muted">Topik: ${esc(q.topic||'Belum diberi topik')} · ${q.source?'Sumber: '+esc(q.source)+' · ':''}Kunci: ${'ABCD'[q.correct]}</span></div><div class="row"><button class="secondary" onclick="editQuestion(${q.id})">Edit</button><button class="danger" onclick="deleteQuestion(${q.id})">Hapus</button></div></div>`).join(''):'<div class="empty">Bank soal masih kosong. Tambahkan soal manual atau lewat AI Studio.</div>';
+}
+function editQuestion(id){
+  const q=data.questions.find(x=>x.id===id);if(!q)return;
+  document.getElementById('quizMaterial').value=String(q.materialId);
+  document.getElementById('qPrompt').value=q.prompt;
+  ['qA','qB','qC','qD'].forEach((id,i)=>document.getElementById(id).value=q.opts[i]||'');
+  document.getElementById('qCorrect').value=String(q.correct);
+  document.getElementById('qExplain').value=q.explanation;
+  document.getElementById('qSource').value=q.source||'';
+  document.getElementById('qTopic').value=q.topic||'';
+  editingQuestionId=id;
+  const saveBtn=document.querySelector('#quiz .formgrid button');if(saveBtn)saveBtn.textContent='Simpan perubahan soal';
+  document.getElementById('qPrompt').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function deleteQuestion(id){if(confirm('Hapus soal ini dari bank soal?')){data.questions=data.questions.filter(q=>q.id!==id);persist()}}
+function shuffleArray(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a}
+function startQuiz(){
+  const materialId=Number(document.getElementById('quizMaterial').value);let pool=data.questions.filter(q=>q.materialId===materialId);
+  if(!pool.length){toast('Belum ada soal untuk materi ini.');return}
+  const wanted=document.getElementById('quizCount').value,count=wanted==='Semua'?pool.length:Math.min(Number(wanted),pool.length);
+  if(document.getElementById('quizRandom').checked)pool=shuffleArray(pool);
+  const chosen=pool.slice(0,count).map(q=>{
+    const copy={...q,opts:[...(q.opts||[])]};
+    if(document.getElementById('quizRandom').checked){
+      const keyed=copy.opts.map((label,index)=>({label,index}));
+      const mixed=shuffleArray(keyed);
+      copy.correct=mixed.findIndex(x=>x.index===q.correct);
+      copy.opts=mixed.map(x=>x.label);
+    }
+    return copy;
+  });
+  activeQuiz={questions:chosen,answers:{},doubt:{},submitted:false};quizRemaining=Number(document.getElementById('quizMinutes').value)*60;clearInterval(quizClock);renderActiveQuiz();
+  if(quizRemaining>0)quizClock=setInterval(()=>{quizRemaining--;const el=document.getElementById('quizTimer');if(el)el.textContent='Sisa waktu: '+formatTime(quizRemaining);if(quizRemaining<=0){clearInterval(quizClock);submitQuiz(true)}},1000);
+}
+function formatTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function toggleDoubt(i){if(!activeQuiz)return;activeQuiz.doubt[i]=!activeQuiz.doubt[i];renderActiveQuiz()}
+function renderActiveQuiz(){
+  const box=document.getElementById('quizArea');if(!activeQuiz)return;
+  const answered=Object.keys(activeQuiz.answers).length,doubtful=Object.values(activeQuiz.doubt).filter(Boolean).length,total=activeQuiz.questions.length,pct=Math.round(answered/total*100);
+  box.innerHTML=`<div class="tile"><div class="row" style="justify-content:space-between"><b>Latihan berlangsung</b><span id="quizTimer" class="pill">${quizRemaining?('Sisa waktu: '+formatTime(quizRemaining)):'Tanpa timer'}</span></div>
+  <p class="muted" id="quizStatus">${answered}/${total} terjawab · ${doubtful} ditandai ragu-ragu</p>
+  <div class="progress-track"><div id="quizProgress" class="progress-fill" style="width:${pct}%"></div></div>
+  <div class="nav-grid">${activeQuiz.questions.map((q,i)=>`<button type="button" class="nav-question ${activeQuiz.answers[i]!==undefined?'answered':''} ${activeQuiz.doubt[i]?'doubt':''}" onclick="jumpToQuestion(${i})">${i+1}</button>`).join('')}</div>
+  <div class="legend muted"><span>● Terjawab</span><span>● Ragu-ragu</span><span>○ Belum dijawab</span></div>
+  <div id="quizQuestions">`+
+  activeQuiz.questions.map((q,i)=>`<div id="question-${i}" class="question-card"><div class="row" style="justify-content:space-between;gap:8px"><b>${i+1}. ${esc(q.prompt)}</b><button type="button" class="${activeQuiz.doubt[i]?'':'secondary'}" onclick="toggleDoubt(${i})">${activeQuiz.doubt[i]?'✓ Ragu-ragu':'? Ragu-ragu'}</button></div>${q.opts.map((o,j)=>`<label style="display:block;padding:8px;margin-top:5px;background:#fff;border:1px solid var(--line);border-radius:10px"><input type="radio" name="ans${i}" value="${j}" ${activeQuiz.answers[i]===j?'checked':''} onchange="activeQuiz.answers[${i}]=${j};renderQuizStatus()"> ${'ABCD'[j]}. ${esc(o)}</label>`).join('')}</div>`).join('')+
+  `</div><div class="row" style="margin-top:14px"><button onclick="submitQuiz(false)">Kumpulkan jawaban & lihat nilai</button></div></div>`;
+}
+function jumpToQuestion(i){const el=document.getElementById('question-'+i);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+function renderQuizStatus(){
+  const box=document.getElementById('quizArea');if(!box||!activeQuiz)return;
+  const answered=Object.keys(activeQuiz.answers).length,doubtful=Object.values(activeQuiz.doubt).filter(Boolean).length,total=activeQuiz.questions.length,pct=Math.round(answered/total*100);
+  const p=document.getElementById('quizStatus');if(p)p.textContent=`${answered}/${total} terjawab · ${doubtful} ditandai ragu-ragu`;
+  const bar=document.getElementById('quizProgress');if(bar)bar.style.width=pct+'%';
+  activeQuiz.questions.forEach((q,i)=>{const b=box.querySelectorAll('.nav-question')[i];if(b)b.className='nav-question'+(activeQuiz.answers[i]!==undefined?' answered':'')+(activeQuiz.doubt[i]?' doubt':'')});
+}
+function submitQuiz(auto){
+  if(!activeQuiz||activeQuiz.submitted)return;activeQuiz.submitted=true;clearInterval(quizClock);let correct=0;
+  const details=activeQuiz.questions.map((q,i)=>{const answer=activeQuiz.answers[i],ok=answer===q.correct;if(ok)correct++;return {prompt:q.prompt,answer,correct:q.correct,ok,doubt:!!activeQuiz.doubt[i],explanation:q.explanation,source:q.source,topic:q.topic||q.material||'Umum',opts:q.opts}});
+  const total=activeQuiz.questions.length,score=Math.round(correct/total*100),result={id:Date.now(),date:new Date().toLocaleString('id-ID'),material:activeQuiz.questions[0]?.material||'',subject:activeQuiz.questions[0]?.subject||'',correct,total,score,details,auto};
+  data.results.unshift(result);recordActivityToday();persist();const box=document.getElementById('quizArea');
+  box.innerHTML=`<div class="card"><span class="pill">HASIL KUIS</span><div class="stat">${score}/100</div><h3>${correct} dari ${total} jawaban benar</h3><p class="muted">${auto?'Waktu habis; jawaban dikumpulkan otomatis.':'Kuis berhasil dikumpulkan.'}</p><div class="progress"><span style="width:${score}%"></span></div></div>`+
+  details.map((d,i)=>{const correctLabel='ABCD'[d.correct]+'. '+d.opts[d.correct];return `<div class="tile" style="margin-top:10px"><b>${i+1}. ${esc(d.prompt)}</b><p><span class="pill" style="background:${d.ok?'var(--green)':'var(--pink)'}">${d.ok?'Benar':'Salah'}</span> ${d.doubt?'<span class="pill">Ditandai ragu-ragu</span>':''}</p><p class="muted">Jawabanmu: ${d.answer===undefined?'Tidak dijawab':('ABCD'[d.answer]+'. '+esc(d.opts[d.answer]))}<br>Jawaban benar: ${esc(correctLabel)}</p><div style="padding:10px;border-radius:10px;background:#fff"><b>Pembahasan</b><p>${esc(d.explanation)}</p></div><div class="row" style="margin-top:8px"><button type="button" class="soft" onclick='explainQuizResultItem(${JSON.stringify(d.prompt)},${JSON.stringify(correctLabel)})'>💡 Jelaskan Bertahap dengan AI</button>${d.source?`<small class="muted">Sumber: ${esc(d.source)}</small>`:''}</div></div>`}).join('')+`<button style="margin-top:14px" onclick="startQuiz()">Ulangi kuis</button>`;
+  activeQuiz=null;
+}
+
+/* --- E. BACKUP, RESTORE & EVALUASI --- */
+function exportBackup(){
+  const payload={app:'StudyBloom',version:4,exportedAt:new Date().toISOString(),data};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='studybloom-backup-'+todayISO()+'.json';a.click();URL.revokeObjectURL(url);toast('Backup data berhasil diekspor.');
+}
+function importBackup(event){
+  const file=event.target.files?.[0];if(!file)return;
+  const reader=new FileReader();reader.onload=()=>{
+    try{
+      const parsed=JSON.parse(reader.result),incoming=parsed.data||parsed;
+      if(!incoming||!Array.isArray(incoming.materials)||!Array.isArray(incoming.questions||[]))throw new Error('Format file backup tidak sesuai.');
+      if(!confirm('Restore backup akan mengganti data StudyBloom saat ini. Lanjutkan?'))return;
+      data={
+        materials:incoming.materials||[],notes:incoming.notes||[],sessions:incoming.sessions||[],
+        questions:incoming.questions||[],results:incoming.results||[],aiHistory:incoming.aiHistory||[],
+        schedules:incoming.schedules||[],goals:incoming.goals||{dailySessions:2,weeklySessions:10},
+        activityDates:incoming.activityDates||[]
+      };
+      persist();fillSelects();renderMaterials();toast('Backup berhasil dipulihkan.');
+    }catch(e){toast('Gagal restore: '+e.message)}finally{event.target.value=''}
+  };reader.readAsText(file);
+}
+
+function refresh(){
+  let a=data.materials.length,b=data.notes.length,c=data.sessions.length+data.aiHistory.length;
+  ['statMaterials','pMaterials'].forEach(id=>document.getElementById(id).textContent=a);
+  ['statNotes','pNotes'].forEach(id=>document.getElementById(id).textContent=b);
+  ['statSessions','pSessions'].forEach(id=>document.getElementById(id).textContent=c);
+  const avg=data.results.length?Math.round(data.results.reduce((s,r)=>s+r.score,0)/data.results.length):0;
+  progressBar.style.width=avg+'%';
+  progressText.textContent=data.results.length?`Rata-rata nilai kuis: ${avg}/100 dari ${data.results.length} kuis.`:`Belum ada nilai kuis. Sesi belajar & AI tercatat: ${c}.`;
+}
+function renderProgress(){
+  refresh();
+  // Grafik perkembangan nilai (10 kuis terakhir secara kronologis)
+  const chart=document.getElementById('scoreChart');
+  if(chart){
+    const recent=[...data.results].slice(0,10).reverse();
+    chart.innerHTML=recent.length?recent.map((r,idx)=>`<div class="bar-col" title="${esc(r.subject)} - ${r.score}/100">
+      <small style="font-weight:700">${r.score}</small>
+      <div class="bar-fill" style="height:${Math.max(8,r.score)}%"></div>
+      <small class="muted">#${idx+1}</small>
+    </div>`).join(''):'<div class="muted" style="margin:auto">Belum ada data nilai kuis untuk ditampilkan pada grafik.</div>';
+  }
+
+  const qh=document.getElementById('quizHistory');
+  qh.innerHTML=data.results.length?data.results.map(r=>`<div class="material"><div><strong>${esc(r.subject)} · ${esc(r.material)}</strong><span class="muted">${esc(r.date)} · ${r.correct}/${r.total} benar</span></div><b>${r.score}/100</b></div>`).join(''):'<div class="empty">Belum ada hasil kuis.</div>';
+
+  const wrong={};
+  data.results.forEach(r=>(r.details||[]).filter(d=>!d.ok).forEach(d=>{const k=d.topic||r.material||'Umum';wrong[k]=(wrong[k]||0)+1}));
+  data.sessions.filter(s=>s.kind==='ai-active-recall'&&Array.isArray(s.weakConcepts)).forEach(s=>{
+    s.weakConcepts.forEach(w=>{wrong[w]=(wrong[w]||0)+1});
+  });
+
+  const sortedWeak=Object.entries(wrong).sort((a,b)=>b[1]-a[1]);
+  const weak=document.getElementById('weakTopics');
+  weak.innerHTML=sortedWeak.length?sortedWeak.map(([t,n])=>`<div class="material"><strong>${esc(t)}</strong><span class="muted">${n} indikator perlu diperkuat.</span></div>`).join(''):'<div class="empty">Belum ada konsep yang terdeteksi lemah.</div>';
+
+  // Rekomendasi materi untuk dipelajari kembali
+  const recBox=document.getElementById('studyRecommendations');
+  if(recBox){
+    const recs=[];
+    sortedWeak.slice(0,3).forEach(([topic,cnt])=>{
+      recs.push(`Ulangi topik <b>${esc(topic)}</b> (${cnt} kekeliruan tercatat) menggunakan AI Summary atau AI Flashcards.`);
+    });
+    const unpracticed=data.materials.filter(m=>!data.results.some(r=>r.material===m.title));
+    unpracticed.slice(0,2).forEach(m=>{
+      recs.push(`Materi <b>${esc(m.title)}</b> (${esc(m.subject)}) belum pernah diuji dengan kuis. Buat 5–10 soal di AI Studio.`);
+    });
+    recBox.innerHTML=recs.length?`<ul style="margin:6px 0;padding-left:20px">${recs.map(r=>`<li style="margin:6px 0">${r}</li>`).join('')}</ul>`:'<div class="muted">Semua materi sudah terlatih dengan baik! Tambahkan materi baru untuk target berikutnya.</div>';
+  }
+
+  history.innerHTML=data.sessions.length?data.sessions.map(s=>{
+    const preview=s.text||s.recite||s.question||s.source||'Sesi belajar tercatat';
+    return `<div class="material"><div><strong>${esc(s.material)}</strong><span class="muted">${esc(s.created)}</span><p>${esc(preview.slice(0,180))}${preview.length>180?'…':''}</p></div></div>`;
+  }).join(''):'<div class="empty">Belum ada riwayat aktivitas belajar.</div>';
+}
+
+document.getElementById('homeTodayBadge').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+refresh();renderMaterials();fillSelects();renderPlanner();checkBackendHealth();
+document.addEventListener('DOMContentLoaded',()=>{renderSQ3RHistory();});
+</script></body></html>
